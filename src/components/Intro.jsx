@@ -65,19 +65,41 @@ export default function Intro({ greeting, name, textColor, background, quote, on
       >
         <div
           style={{
-            fontFamily: "'Inter', sans-serif",
-            fontWeight: 300,
-            fontSize: 17,
-            color: textColor,
-            opacity: 0.9,
-            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 12,
             maxWidth: 460,
-            lineHeight: 1.6,
             padding: '0 40px',
             boxSizing: 'border-box',
           }}
         >
-          {quote}
+          <div
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 300,
+              fontSize: 17,
+              color: textColor,
+              opacity: 0.9,
+              textAlign: 'center',
+              lineHeight: 1.6,
+            }}
+          >
+            {quote.text}
+          </div>
+          <div
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 400,
+              fontSize: 13,
+              color: textColor,
+              opacity: 0.6,
+              textAlign: 'center',
+              letterSpacing: 0.2,
+            }}
+          >
+            — {quote.source}
+          </div>
         </div>
       </div>
 

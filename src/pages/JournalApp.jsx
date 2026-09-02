@@ -32,7 +32,7 @@ export default function JournalApp() {
   const now = new Date()
   const timeKey = getTimeKeyForHour(now.getHours())
   const timeCfg = getTimeConfig(timeKey)
-  const [quote] = useState(() => getRandomQuote(timeKey))
+  const [quote] = useState(() => getRandomQuote())
   const todayLabel = formatDateLabel(now)
 
   useEffect(() => {
