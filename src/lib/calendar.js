@@ -15,43 +15,64 @@ export function groupEntriesByDay(entries) {
   return byDay
 }
 
-// Builds `monthsShown` calendar month blocks, most recent month first.
-// Each day cell carries that day's entries (most-recent-first) so the
-// calendar dot can reflect the most recent entry's mood when multiple
-// entries exist for the same day.
-export function buildMonthBlocks(entries, monthsShown) {
-  const byDay = groupEntriesByDay(entries)
-  const now = new Date()
+// Builds one calendar month's day cells (padded to a multiple of 7 with
+// leading/trailing nulls), given a Map from groupEntriesByDay. Each cell's
+// mood reflects that day's most recent entry.
+export function buildMonthGrid(byDay, year, monthIndex) {
+  const monthDate = new Date(year, monthIndex, 1)
+  const label = monthDate.toLocaleString('en-US', { month: 'long', year: 'numeric' })
+  const shortLabel = monthDate.toLocaleString('en-US', { month: 'short', year: '2-digit' })
   const today = todayKey()
-  const blocks = []
+  const firstDow = new Date(year, monthIndex, 1).getDay()
+  const totalDays = daysInMonth(year, monthIndex)
 
-  for (let i = 0; i < monthsShown; i++) {
-    const monthDate = new Date(now.getFullYear(), now.getMonth() - i, 1)
-    const year = monthDate.getFullYear()
-    const monthIndex = monthDate.getMonth()
-    const label = monthDate.toLocaleString('en-US', { month: 'long', year: 'numeric' })
-    const firstDow = new Date(year, monthIndex, 1).getDay()
-    const totalDays = daysInMonth(year, monthIndex)
+  const cells = []
+  for (let k = 0; k < firstDow; k++) cells.push(null)
 
-    const cells = []
-    for (let k = 0; k < firstDow; k++) cells.push(null)
-    for (let d = 1; d <= totalDays; d++) {
-      const key = `${year}-${pad(monthIndex + 1)}-${pad(d)}`
-      const dayEntries = byDay.get(key) ?? []
-      const latest = dayEntries[0] ?? null
-      const isToday = key === today
-      cells.push({
-        day: d,
-        key,
-        dayEntries,
-        latest,
-        moodCfg: latest ? moodConfig(latest.mood) : null,
-        isToday,
-      })
-    }
-    while (cells.length % 7 !== 0) cells.push(null)
-    blocks.push({ label, cells })
+  let entryCount = 0
+  for (let d = 1; d <= totalDays; d++) {
+    const key = `${year}-${pad(monthIndex + 1)}-${pad(d)}`
+    const dayEntries = byDay.get(key) ?? []
+    entryCount += dayEntries.length
+    const latest = dayEntries[0] ?? null
+    cells.push({
+      day: d,
+      key,
+      dayEntries,
+      latest,
+      moodCfg: latest ? moodConfig(latest.mood) : null,
+      isToday: key === today,
+    })
   }
+  while (cells.length % 7 !== 0) cells.push(null)
 
+  return { label, shortLabel, year, monthIndex, cells, entryCount }
+}
+
+// Returns `count` consecutive month grids ending at (year, monthIndex)
+// inclusive, oldest first — e.g. buildMonthRange(byDay, y, m, 13) gives
+// M-12 through M-0. Takes a Map from groupEntriesByDay.
+export function buildMonthRange(byDay, year, monthIndex, count) {
+  const blocks = []
+  for (let i = count - 1; i >= 0; i--) {
+    const d = new Date(year, monthIndex - i, 1)
+    blocks.push(buildMonthGrid(byDay, d.getFullYear(), d.getMonth()))
+  }
   return blocks
+}
+
+// Longest run of consecutive calendar days within an arbitrary set of
+// 'YYYY-MM-DD' keys — used to score a Month/Year view's displayed range,
+// as opposed to computeStreak's always-anchored-to-today count.
+export function longestStreakInRange(dayKeys) {
+  let streak = 0
+  let best = 0
+  let cursor = null
+  for (const k of [...dayKeys].sort()) {
+    const d = new Date(`${k}T00:00:00`)
+    streak = cursor && d - cursor === 86400000 ? streak + 1 : 1
+    cursor = d
+    if (streak > best) best = streak
+  }
+  return best
 }

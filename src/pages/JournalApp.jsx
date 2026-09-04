@@ -13,7 +13,7 @@ import CheckinModal from '../components/CheckinModal'
 import Entry from '../components/Entry'
 
 const USER_NAME = 'Eknoor'
-const INTRO_AUTO_ADVANCE_MS = 10000
+const INTRO_AUTO_ADVANCE_MS = 15000
 const TOAST_DURATION_MS = 2600
 
 export default function JournalApp() {
@@ -132,9 +132,6 @@ export default function JournalApp() {
           entries={entries}
           background={timeCfg.background}
           textColor={timeCfg.textColor}
-          greeting={timeCfg.greeting}
-          name={USER_NAME}
-          todayLabel={todayLabel}
           onOpenCheckin={openCheckin}
           onOpenEntry={openEntry}
           showToast={screen === 'home' && showToast}
