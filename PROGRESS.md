@@ -202,6 +202,14 @@ Added `deriveTitle(text, maxLength = 60)` in `tiptapText.js`: prefers the transc
 
 Verified live with a real recording end-to-end (not just the unit-level string cases): the saved entry got title "Alright, we are recording this and this is just a test…", correctly truncated at a word boundary. Confirmed no retroactive rewrite — voice entries saved before this change correctly still show as untitled rather than being backfilled.
 
+## Post-launch feature: auto-save drafts every 2 minutes (2026-10-02)
+
+A real-world scenario surfaced the gap: a draft in writing mode had no persistence until the explicit Save tap, so losing the tab/reloading/crashing mid-entry lost everything typed.
+
+Added a 2-minute interval in `Entry.jsx` that silently persists the current writing-mode draft (same `addEntry`/`updateEntry` path the Save button already used — local-first IndexedDB write, background Drive sync) whenever title/body differ from what was last saved, while in writing mode and actively editing. First auto-save creates the entry; `persistedIdRef` remembers its id so later auto-saves (and an eventual explicit Save) update that same row instead of creating duplicates — `JournalApp.jsx`'s `handleSaveEntry` now branches on whether an `id` was passed rather than on its own `editingEntry` state, so this works whether the id came from auto-save or a prior Save. Auto-saves are silent (`silent: true`): no navigation home, no mood toast, no interrupting the writer. Untouched drafts (nothing typed since opening, or since the last save) are skipped each tick rather than needlessly re-written.
+
+Verified live with a real connected Drive account (the account holder drove the OAuth connect and did the actual verification): typed a draft, waited past the 2-minute mark without hitting Save, confirmed the entry had persisted — matches what the implementation intends, no code changes needed after.
+
 ## What's next
 
 1. Confirm the `100dvh` fix actually resolves the missing-button issue on the account holder's real phone (the one mobile-specific fix in this session not independently verifiable without one).
