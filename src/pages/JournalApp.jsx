@@ -78,22 +78,31 @@ export default function JournalApp() {
     setScreen('home')
   }
 
-  async function handleSaveEntry({ title, body, input_method }) {
-    if (editingEntry) {
-      await updateEntry(editingEntry.id, { title, body })
-      setEditingEntry(null)
-      setScreen('home')
-      return
+  // `id` (set once a draft has been persisted at least once, by Entry's
+  // auto-save or an earlier explicit Save) means update that row; otherwise
+  // this is the first save and a new entry is created. `silent` is set by
+  // auto-save so it doesn't navigate home or show the mood toast.
+  async function handleSaveEntry({ id, title, body, input_method, silent = false }) {
+    if (id) {
+      const updated = await updateEntry(id, { title, body })
+      if (!silent) {
+        setEditingEntry(null)
+        setScreen('home')
+      }
+      return updated
     }
 
     const mood = selectedMood ?? 2
-    await addEntry({ title, body, mood, tags: [], input_method })
+    const created = await addEntry({ title, body, mood, tags: [], input_method })
+    if (silent) return created
+
     setScreen('home')
     setSelectedMood(null)
     setToastMoodValue(mood)
     setShowToast(true)
     clearTimeout(toastTimerRef.current)
     toastTimerRef.current = setTimeout(() => setShowToast(false), TOAST_DURATION_MS)
+    return created
   }
 
   async function handleDeleteEntry(entry) {

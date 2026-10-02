@@ -7,6 +7,7 @@ const PAPER_NOISE =
   "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAuMDM1IDAiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsdGVyPSJ1cmwoI24pIi8+PC9zdmc+')"
 
 const MIN_RECORDING_SECONDS = 1
+const AUTO_SAVE_INTERVAL_MS = 2 * 60 * 1000
 
 // Ported from the HTML prototype's entry screen. Writing mode uses a real
 // Tiptap editor (WritingEditor). Speaking mode records via MediaRecorder,
@@ -41,6 +42,18 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
   const rafRef = useRef(null)
   const smoothedScaleRef = useRef(1)
   const discardRef = useRef(false)
+
+  // Tracks the id of the entry this draft has been persisted as, so repeat
+  // auto-saves (and an eventual explicit Save) update the same row instead of
+  // creating a new one each time. Starts set for an existing entry; stays
+  // null for a brand-new draft until the first auto-save (or Save) creates it.
+  const persistedIdRef = useRef(entry?.id ?? null)
+  // Snapshot of {title, body} as of the last successful save, so an
+  // unchanged draft doesn't get needlessly re-saved every tick.
+  const lastSavedSnapshotRef = useRef(
+    entry ? JSON.stringify({ title: entry.title ?? '', body: entry.body }) : null
+  )
+  const autoSaveTickRef = useRef(null)
 
   const isWriting = entryMode === 'writing'
   const entryBackground = isWriting ? background : '#FBF5EA'
@@ -190,11 +203,46 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
     onGoHome()
   }
 
+  // Shared by the explicit Save button and auto-save. Passes the
+  // already-persisted id (if any) so onSave updates that row instead of
+  // creating a duplicate, and remembers the id a first save returns.
+  async function performSave({ silent }) {
+    const body = editorRef.current?.getJSON()
+    const trimmedTitle = title.trim()
+    const result = await onSave({
+      id: persistedIdRef.current,
+      title: trimmedTitle,
+      body,
+      input_method: 'typed',
+      silent,
+    })
+    if (result?.id) persistedIdRef.current = result.id
+    lastSavedSnapshotRef.current = JSON.stringify({ title: trimmedTitle, body })
+    return result
+  }
+
   function handleSave() {
     if (!canSave) return
-    const body = editorRef.current?.getJSON()
-    onSave({ title: title.trim(), body, input_method: 'typed' })
+    performSave({ silent: false })
   }
+
+  // Latest auto-save check, refreshed every render so the interval below
+  // (set up once) always runs against current state instead of a stale
+  // closure from whenever the interval was created.
+  autoSaveTickRef.current = () => {
+    if (!isWriting || !isEditingMode || !canSave) return
+    const body = editorRef.current?.getJSON()
+    const snapshot = JSON.stringify({ title: title.trim(), body })
+    if (snapshot === lastSavedSnapshotRef.current) return
+    performSave({ silent: true })
+  }
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      autoSaveTickRef.current?.()
+    }, AUTO_SAVE_INTERVAL_MS)
+    return () => clearInterval(intervalId)
+  }, [])
 
   async function handleConfirmDelete() {
     setDeleting(true)
