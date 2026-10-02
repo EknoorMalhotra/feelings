@@ -12,20 +12,20 @@ const MAX_TITLES = 3
 // beyond that — keeps every cell the same fixed height regardless of how
 // many entries a day has, which is what lets the month grid fill the
 // screen without scrolling.
-export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor }) {
+export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor, isMobile }) {
   const faint = textColor + '80'
 
   return (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 9 }}>
+      <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: isMobile ? 5 : 9 }}>
         {WEEKDAYS.map((wd) => (
-          <div key={wd} style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: 1.6, color: faint, paddingLeft: 4 }}>
-            {wd}
+          <div key={wd} style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: isMobile ? 0.6 : 1.6, color: faint, paddingLeft: isMobile ? 0 : 4, textAlign: isMobile ? 'center' : 'left' }}>
+            {isMobile ? wd[0] : wd}
           </div>
         ))}
       </div>
 
-      <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gridAutoRows: 'minmax(0,1fr)', gap: 9 }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gridAutoRows: 'minmax(0,1fr)', gap: isMobile ? 5 : 9 }}>
         {grid.cells.map((cell, i) => {
           if (!cell) return <div key={i} />
           const hasEntry = cell.dayEntries.length > 0
@@ -39,10 +39,11 @@ export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor })
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'stretch',
-                gap: 6,
-                padding: '11px 13px',
-                borderRadius: 14,
+                alignItems: isMobile ? 'center' : 'stretch',
+                justifyContent: isMobile ? 'center' : 'flex-start',
+                gap: isMobile ? 4 : 6,
+                padding: isMobile ? '4px 2px' : '11px 13px',
+                borderRadius: isMobile ? 10 : 14,
                 background: isActive
                   ? textColor + '3D'
                   : hasEntry
@@ -61,7 +62,7 @@ export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor })
                 font: 'inherit',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: 'center', justifyContent: 'space-between', gap: isMobile ? 4 : 8 }}>
                 <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: cell.isToday ? textColor : textColor + 'BF', fontWeight: cell.isToday ? 700 : 500 }}>
                   {cell.day}
                 </span>
@@ -78,7 +79,7 @@ export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor })
                   />
                 )}
               </div>
-              {hasEntry && (
+              {hasEntry && !isMobile && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minHeight: 0, overflow: 'hidden' }}>
                   {cell.dayEntries.slice(0, MAX_TITLES).map((entry) => (
                     <div

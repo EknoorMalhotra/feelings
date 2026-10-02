@@ -20,10 +20,13 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
       <div
         style={{
           width: 440,
-          maxWidth: '90vw',
+          maxWidth: 'calc(100vw - 32px)',
+          maxHeight: 'calc(100dvh - 32px)',
+          overflowY: 'auto',
+          boxSizing: 'border-box',
           background: '#FBF5EA',
           borderRadius: 26,
-          padding: '16px 36px 36px',
+          padding: '16px clamp(20px, 6vw, 36px) clamp(24px, 6vw, 36px)',
           boxShadow: '0 30px 70px rgba(0,0,0,0.28)',
           display: 'flex',
           flexDirection: 'column',
@@ -59,7 +62,7 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
           {name}, how are you feeling?
         </div>
 
-        <div style={{ display: 'flex', gap: 14, padding: '20px 0' }}>
+        <div style={{ display: 'flex', gap: 'clamp(6px, 2.5vw, 14px)', padding: '20px 0', maxWidth: '100%' }}>
           {MOODS.map((m) => {
             const selected = selectedMood === m.value
             return (
@@ -68,8 +71,8 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
                 type="button"
                 onClick={() => onSelectMood(m.value)}
                 style={{
-                  width: 56,
-                  height: 56,
+                  width: 'clamp(40px, 12.5vw, 56px)',
+                  height: 'clamp(40px, 12.5vw, 56px)',
                   borderRadius: '50%',
                   border: selected ? `2px solid ${m.color}` : '2px solid rgba(59,70,81,0.25)',
                   background: selected ? m.color : 'transparent',

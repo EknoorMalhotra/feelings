@@ -14,7 +14,7 @@ import { useState } from 'react'
 // axis is tighter (like object-fit: contain), instead of either collapsing
 // to its content-min size (max-width/max-height alone don't make a
 // non-replaced box grow) or overflowing the card on a 6-row month.
-export default function YearView({ monthGrids, onDayClick, onHeaderClick, textColor }) {
+export default function YearView({ monthGrids, onDayClick, onHeaderClick, textColor, isMobile }) {
   const [hoveredKey, setHoveredKey] = useState(null)
 
   return (
@@ -23,9 +23,9 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
         flex: 1,
         minHeight: 0,
         display: 'grid',
-        gridTemplateColumns: 'repeat(6, 1fr)',
-        gridTemplateRows: 'repeat(3, 1fr)',
-        gap: 'clamp(6px, 1vw, 14px)',
+        gridTemplateColumns: isMobile ? 'repeat(3, 1fr)' : 'repeat(6, 1fr)',
+        gridTemplateRows: isMobile ? 'repeat(5, 1fr)' : 'repeat(3, 1fr)',
+        gap: isMobile ? 8 : 'clamp(6px, 1vw, 14px)',
       }}
     >
       {monthGrids.map((grid) => {
@@ -46,7 +46,7 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
               background: hovered ? 'rgba(251,245,234,0.22)' : 'rgba(251,245,234,0.12)',
               border: '1px solid rgba(251,245,234,0.22)',
               borderRadius: 'clamp(8px, 1vw, 14px)',
-              padding: 'clamp(6px, 1vw, 14px)',
+              padding: isMobile ? 8 : 'clamp(6px, 1vw, 14px)',
               display: 'flex',
               flexDirection: 'column',
               gap: 'clamp(4px, 0.6vw, 10px)',
@@ -59,10 +59,10 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
             }}
           >
             <div style={{ flex: 'none', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 4 }}>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 'clamp(7px, 0.55vw, 9.5px)', fontWeight: 700, letterSpacing: 0.3, whiteSpace: 'nowrap', color: textColor }}>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 10 : 'clamp(7px, 0.55vw, 9.5px)', fontWeight: 700, letterSpacing: 0.3, whiteSpace: 'nowrap', color: textColor }}>
                 {grid.shortLabel.toUpperCase()}
               </span>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 'clamp(6.5px, 0.5vw, 8.5px)', fontWeight: 500, whiteSpace: 'nowrap', color: textColor + '80' }}>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 9 : 'clamp(6.5px, 0.5vw, 8.5px)', fontWeight: 500, whiteSpace: 'nowrap', color: textColor + '80' }}>
                 {grid.entryCount === 0 ? '—' : `${grid.entryCount} ${grid.entryCount === 1 ? 'entry' : 'entries'}`}
               </span>
             </div>

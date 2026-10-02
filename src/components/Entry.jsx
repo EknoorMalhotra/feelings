@@ -256,9 +256,9 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
   }
 
   return (
-    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', background: entryBackground, animation: 'fadeUp 0.4s ease' }}>
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', background: entryBackground, animation: 'fadeUp 0.4s ease', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)', boxSizing: 'border-box' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 'clamp(16px, 5vw, 26px) clamp(16px, 5vw, 48px)', borderBottom: entryHeaderBorder, boxSizing: 'border-box', fontFamily: "'Inter', sans-serif" }}>
-        <button type="button" onClick={handleGoHome} style={{ background: 'none', border: 'none', fontSize: 20, color: entryChromeColor, cursor: 'pointer' }}>
+        <button type="button" onClick={handleGoHome} aria-label="Back" style={{ background: 'none', border: 'none', fontSize: 22, color: entryChromeColor, cursor: 'pointer', minWidth: 44, minHeight: 44 }}>
           ←
         </button>
         {!isEditingExisting && (
@@ -349,6 +349,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
             style={{
               width: '70%',
               minWidth: 'min(520px, 100%)',
+              boxSizing: 'border-box',
               maxWidth: 900,
               margin: '0 auto',
               backgroundColor: '#F7F1E4',
@@ -357,7 +358,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               borderRadius: 6,
               padding: 'clamp(24px, 6vw, 56px) clamp(20px, 6vw, 64px)',
               boxShadow: '0 10px 40px rgba(59,70,81,0.14), inset 0 0 0 1px rgba(59,70,81,0.04)',
-              minHeight: 600,
+              minHeight: 'min(600px, 70dvh)',
               display: 'flex',
               flexDirection: 'column',
               boxSizing: 'border-box',
@@ -397,7 +398,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
 
       {!isWriting && (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 38, padding: 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
-          <div style={{ position: 'relative', width: 240, height: 240, borderRadius: '50%', overflow: 'hidden', boxShadow: '0 20px 60px rgba(59,70,81,0.18), inset 0 0 44px rgba(255,255,255,0.25)' }}>
+          <div style={{ position: 'relative', width: 'min(240px, 62vw)', height: 'min(240px, 62vw)', borderRadius: '50%', overflow: 'hidden', boxShadow: '0 20px 60px rgba(59,70,81,0.18), inset 0 0 44px rgba(255,255,255,0.25)' }}>
             <div
               ref={orbInnerRef}
               style={{
