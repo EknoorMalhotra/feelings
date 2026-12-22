@@ -45,6 +45,19 @@ export function getTokenClient(onToken, onError) {
             onToken?.(response)
           }
         },
+        // Fires when the popup can't open or is closed before finishing.
+        // Without this the button stays on "Connecting…" forever.
+        error_callback: (err) => {
+          console.warn('Google sign-in error:', err)
+          const messages = {
+            popup_failed_to_open:
+              'The Google sign-in window was blocked. Allow pop-ups for this site and try again.',
+            popup_closed: 'The Google sign-in window was closed before finishing. Try again.',
+          }
+          onError?.({
+            error: messages[err?.type] ?? `Google sign-in failed (${err?.type ?? 'unknown'})`,
+          })
+        },
       })
     )
   }
