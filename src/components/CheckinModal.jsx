@@ -66,7 +66,7 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
             textAlign: 'center',
           }}
         >
-          {name}, how are you feeling?
+          {name ? `${name}, how are you feeling?` : 'How are you feeling?'}
         </div>
 
         <div style={{ display: 'flex', gap: 'clamp(6px, 2.5vw, 14px)', padding: isMobile ? '22px 0' : '20px 0', maxWidth: '100%' }}>

@@ -12,7 +12,6 @@ import Home from '../components/Home'
 import CheckinModal from '../components/CheckinModal'
 import Entry from '../components/Entry'
 
-const USER_NAME = 'Eknoor'
 const INTRO_AUTO_ADVANCE_MS = 15000
 const TOAST_DURATION_MS = 2600
 
@@ -128,7 +127,7 @@ export default function JournalApp() {
       {screen === 'intro' && (
         <Intro
           greeting={timeCfg.greeting}
-          name={USER_NAME}
+          name={auth.userName}
           textColor={timeCfg.textColor}
           background={timeCfg.background}
           quote={quote}
@@ -150,7 +149,7 @@ export default function JournalApp() {
 
       {screen === 'checkin' && (
         <CheckinModal
-          name={USER_NAME}
+          name={auth.userName}
           selectedMood={selectedMood}
           onSelectMood={setSelectedMood}
           onConfirm={confirmMood}

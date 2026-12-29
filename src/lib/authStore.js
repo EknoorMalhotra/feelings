@@ -1,6 +1,7 @@
 // Singleton auth state: plain JS so both React components (via useGoogleAuth)
 // and non-React modules (e.g. driveApi.js) can read/request a valid token.
 import { getTokenClient, revokeToken } from './googleAuth'
+import { fetchUserFirstName } from './driveApi'
 
 const REFRESH_MARGIN_MS = 60_000 // refresh this long before actual expiry
 
@@ -9,6 +10,7 @@ let state = {
   expiresAt: null, // epoch ms
   status: 'disconnected', // 'disconnected' | 'connecting' | 'connected' | 'error'
   error: null,
+  userName: null, // first name from the Google account, for greetings
 }
 
 const listeners = new Set()
@@ -35,9 +37,16 @@ function scheduleRefresh(expiresAt) {
   refreshTimer = setTimeout(() => requestToken({ silent: true }), delay)
 }
 
-function handleToken(response) {
+async function handleToken(response) {
   const expiresAt = Date.now() + response.expires_in * 1000
+  // Look the name up once, before flipping to 'connected', so the intro never
+  // flashes without it. Best-effort: a failure just means a generic greeting.
+  let userName = state.userName
+  if (!userName) {
+    userName = await fetchUserFirstName(response.access_token).catch(() => null)
+  }
   setState({
+    userName,
     accessToken: response.access_token,
     expiresAt,
     status: 'connected',
@@ -71,7 +80,7 @@ export function connect() {
 export function disconnect() {
   revokeToken(state.accessToken)
   if (refreshTimer) clearTimeout(refreshTimer)
-  setState({ accessToken: null, expiresAt: null, status: 'disconnected', error: null })
+  setState({ accessToken: null, expiresAt: null, status: 'disconnected', error: null, userName: null })
 }
 
 // For non-component code (Drive API calls) that just needs a usable token.

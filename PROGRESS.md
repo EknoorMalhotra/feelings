@@ -224,6 +224,12 @@ Verified live with a real connected Drive account (the account holder drove the 
 
 **Tooling note.** Claude in Chrome cannot open `chrome://` pages and its synthetic clicks may not count as user gestures, so it can't verify popup behaviour or change extensions; OAuth consent is always done by the account holder.
 
+## Greeting uses the signed-in user's own name (2026-12-29)
+
+The intro greeting and the check-in modal used a hard-coded `USER_NAME = 'Eknoor'`, so every tester saw the owner's name. Now `authStore.js` fetches the Google account's first name once on connect (`fetchUserFirstName` in `driveApi.js`, Drive `about.get?fields=user(displayName)` — allowed under the existing `drive.file` scope, so no new consent) *before* flipping to `connected`, so the intro never flashes without it. It's kept across silent token refreshes and cleared on disconnect. If the lookup fails or returns no name, the intro shows just the greeting ("Good afternoon") and the modal asks "How are you feeling?" instead of showing a blank or a wrong name.
+
+Tested locally (dev server, Google sign-in and the Drive name lookup stubbed in the page, no real account involved): display name "Priya Sharma" → "Good afternoon, Priya" / "Priya, how are you feeling?"; lookup returning 403 → "Good afternoon" / "How are you feeling?". Not yet verified against a real Google account — that needs the account holder to connect once after deploy.
+
 ## What's next
 
 1. Confirm the `100dvh` fix actually resolves the missing-button issue on the account holder's real phone (the one mobile-specific fix in this session not independently verifiable without one).

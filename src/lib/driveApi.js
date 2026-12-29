@@ -43,6 +43,18 @@ async function driveFetch(accessToken, url, options = {}) {
   return response
 }
 
+// First name of the signed-in Google account, for greetings. about.get works
+// under the drive.file scope, so no extra consent is needed. Returns null if
+// Google doesn't give us a usable name.
+export async function fetchUserFirstName(accessToken) {
+  const res = await driveFetch(
+    accessToken,
+    'https://www.googleapis.com/drive/v3/about?fields=user(displayName)'
+  )
+  const { user } = await res.json()
+  return user?.displayName?.trim().split(/\s+/)[0] || null
+}
+
 async function findJournalFolder(accessToken) {
   const q = encodeURIComponent(
     `mimeType='${FOLDER_MIME}' and name='${JOURNAL_FOLDER_NAME}' and trashed=false and 'root' in parents`

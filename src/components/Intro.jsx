@@ -50,8 +50,8 @@ export default function Intro({ greeting, name, textColor, background, quote, on
             overflowWrap: 'break-word',
           }}
         >
-          {greeting},
-          <br />
+          {name ? `${greeting},` : greeting}
+          {name && <br />}
           {name}
         </div>
       </div>
@@ -154,8 +154,8 @@ function MobileIntro({ greeting, name, textColor, background, quote, onSkip }) {
 
       <div style={{ position: 'relative', zIndex: 1, flex: 'none', marginTop: 64 }}>
         <div style={{ fontFamily: "'Bodoni Moda', serif", fontWeight: 400, fontSize: 'clamp(44px, 13vw, 60px)', lineHeight: 1.04, color: textColor }}>
-          {greeting},
-          <br />
+          {name ? `${greeting},` : greeting}
+          {name && <br />}
           {name}
         </div>
       </div>
