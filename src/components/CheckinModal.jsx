@@ -1,15 +1,19 @@
 import { MOODS } from '../lib/moods'
+import useIsMobile from '../hooks/useIsMobile'
 
 // Ported from the HTML prototype's check-in modal.
 export default function CheckinModal({ name, selectedMood, onSelectMood, onConfirm, onClose }) {
   const hasSelectedMood = selectedMood != null
+  const isMobile = useIsMobile()
 
   return (
     <div
+      onClick={isMobile ? onClose : undefined}
       style={{
         position: 'absolute',
         inset: 0,
         background: 'rgba(59,70,81,0.45)',
+        ...(isMobile ? { WebkitBackdropFilter: 'blur(3px)', backdropFilter: 'blur(3px)', padding: 20, boxSizing: 'border-box' } : {}),
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -18,20 +22,21 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
       }}
     >
       <div
+        onClick={(e) => e.stopPropagation()}
         style={{
-          width: 440,
-          maxWidth: 'calc(100vw - 32px)',
+          width: isMobile ? '100%' : 440,
+          maxWidth: isMobile ? 400 : 'calc(100vw - 32px)',
           maxHeight: 'calc(100dvh - 32px)',
           overflowY: 'auto',
           boxSizing: 'border-box',
           background: '#FBF5EA',
           borderRadius: 26,
-          padding: '16px clamp(20px, 6vw, 36px) clamp(24px, 6vw, 36px)',
+          padding: isMobile ? '14px 20px 32px' : '16px clamp(20px, 6vw, 36px) clamp(24px, 6vw, 36px)',
           boxShadow: '0 30px 70px rgba(0,0,0,0.28)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 22,
+          gap: isMobile ? 20 : 22,
         }}
       >
         <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
@@ -42,9 +47,10 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
               background: 'none',
               border: 'none',
               fontSize: 18,
-              color: 'rgba(59,70,81,0.5)',
+              color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.5)',
               cursor: 'pointer',
-              padding: 8,
+              padding: isMobile ? 0 : 8,
+              ...(isMobile ? { width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' } : {}),
             }}
           >
             ✕
@@ -55,14 +61,15 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
             fontFamily: "'Inter', sans-serif",
             fontSize: 12,
             letterSpacing: 2,
-            color: 'rgba(59,70,81,0.5)',
-            marginTop: -16,
+            color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.5)',
+            marginTop: isMobile ? -14 : -16,
+            textAlign: 'center',
           }}
         >
           {name}, how are you feeling?
         </div>
 
-        <div style={{ display: 'flex', gap: 'clamp(6px, 2.5vw, 14px)', padding: '20px 0', maxWidth: '100%' }}>
+        <div style={{ display: 'flex', gap: 'clamp(6px, 2.5vw, 14px)', padding: isMobile ? '22px 0' : '20px 0', maxWidth: '100%' }}>
           {MOODS.map((m) => {
             const selected = selectedMood === m.value
             return (
@@ -71,8 +78,8 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
                 type="button"
                 onClick={() => onSelectMood(m.value)}
                 style={{
-                  width: 'clamp(40px, 12.5vw, 56px)',
-                  height: 'clamp(40px, 12.5vw, 56px)',
+                  width: isMobile ? 56 : 'clamp(40px, 12.5vw, 56px)',
+                  height: isMobile ? 56 : 'clamp(40px, 12.5vw, 56px)',
                   borderRadius: '50%',
                   border: selected ? `2px solid ${m.color}` : '2px solid rgba(59,70,81,0.25)',
                   background: selected ? m.color : 'transparent',
@@ -90,7 +97,7 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
                   <path
                     d={m.iconPath}
                     fill="none"
-                    stroke={selected ? '#FBF5EA' : 'rgba(59,70,81,0.4)'}
+                    stroke={selected ? '#FBF5EA' : isMobile ? 'rgba(59,70,81,0.45)' : 'rgba(59,70,81,0.4)'}
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -110,8 +117,9 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
             marginTop: 4,
             background: 'none',
             border: 'none',
-            color: 'rgba(59,70,81,0.5)',
+            color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.5)',
             fontSize: 26,
+            ...(isMobile ? { width: 48, height: 40, padding: 0 } : {}),
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',

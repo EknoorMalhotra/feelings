@@ -13,3 +13,7 @@ npm run dev:api   # transcribe proxy, http://localhost:8787
 ```
 
 Copy `.env.example` → `.env` (Google OAuth Client ID) and `.env.server.example` → `.env.server` (Groq API key) and fill in real values before running.
+
+## Sharing with testers
+
+Access is controlled in Google Cloud Console (project "Journal App" → Google Auth Platform → **Audience → Test users**) while the consent screen is in Testing mode. Add a tester's Google address there; no redeploy needed. Each user's entries live in their own Google Drive. If sign-in hangs on "Connecting…", a browser extension is blocking the Google popup — try Incognito or disable extensions. Details in `PROGRESS.md`.

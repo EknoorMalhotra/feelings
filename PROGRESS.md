@@ -210,6 +210,20 @@ Added a 2-minute interval in `Entry.jsx` that silently persists the current writ
 
 Verified live with a real connected Drive account (the account holder drove the OAuth connect and did the actual verification): typed a draft, waited past the 2-minute mark without hitting Save, confirmed the entry had persisted — matches what the implementation intends, no code changes needed after.
 
+## Sharing the app with testers + desktop sign-in hang (2026-12-16 → 2026-12-28)
+
+**Who can use it.** Each person connects their *own* Google account, and entries are written to a `journal` folder in *their* Drive (scope `drive.file`), so users are fully independent of each other — nothing is shared server-side. Local entries are cached per *browser profile* (IndexedDB), not per Google account, so two people should not share one browser profile.
+
+**Access control is Google's, not the app's.** The OAuth consent screen (Google Cloud project "Journal App" → Google Auth Platform → **Audience**) is in **Testing** mode, so only accounts listed under **Test users** can connect (cap: 100 over the app's lifetime; removed users still count toward it). To add or remove a tester, edit that list in the Cloud Console — no code change or redeploy needed. The list of addresses is deliberately *not* recorded here because this repo is public. In Testing mode Google may ask testers to re-approve about every 7 days and shows an "unverified app" warning (Continue past it). Workspace (company) accounts can be blocked by their admin from authorising third-party apps; a personal Gmail avoids that.
+
+**Known, accepted gap:** `api/transcribe.js` has no auth check, so anyone who knows the URL can use the Groq key. Accepted for now because the app is only shared with a few testers. If that changes, the fix is to send the Google access token with each request and have the function verify the caller's email against an `ALLOWED_EMAILS` env var in Vercel.
+
+**Bug: desktop Chrome stuck on "Connecting…" (found 2026-12-21).** Sign-in worked on mobile and in Incognito but hung in a regular desktop Chrome profile. Root cause: a browser extension blocked the Google sign-in popup (`popup_failed_to_open`). Compounding it, `googleAuth.js` never passed an `error_callback` to `initTokenClient`, so a blocked or closed popup left the button on "Connecting…" forever with no message. Fixed in commit `8e74c1c`: `error_callback` now resets the state and shows "The Google sign-in window was blocked…" / "…was closed before finishing…", and logs the raw error type to the console as `Google sign-in error:`. The user-side fix was disabling extensions; if it recurs, check extensions first (Incognito working is the tell).
+
+**Recovering a deleted entry.** In-app delete moves the entry's Drive file to Drive's trash (≈30 days). Restore it at drive.google.com/drive/trash (file is named by the entry's creation timestamp, `<ISO time>.json`), then reload the app and reconnect — `pullFromDrive()` re-imports it. Entries that never synced (written and deleted offline) exist only locally and can't be recovered.
+
+**Tooling note.** Claude in Chrome cannot open `chrome://` pages and its synthetic clicks may not count as user gestures, so it can't verify popup behaviour or change extensions; OAuth consent is always done by the account holder.
+
 ## What's next
 
 1. Confirm the `100dvh` fix actually resolves the missing-button issue on the account holder's real phone (the one mobile-specific fix in this session not independently verifiable without one).

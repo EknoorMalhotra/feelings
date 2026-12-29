@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatSeconds, formatDateLabel } from '../lib/dateUtils'
 import { textToDoc, deriveTitle } from '../lib/tiptapText'
+import useIsMobile from '../hooks/useIsMobile'
 import WritingEditor from './WritingEditor'
 
 const PAPER_NOISE =
@@ -14,6 +15,7 @@ const AUTO_SAVE_INTERVAL_MS = 2 * 60 * 1000
 // drives the orb from a live AnalyserNode, and auto-saves the instant a
 // transcript comes back (no review-before-save step — see PROGRESS.md).
 export default function Entry({ background, todayLabel, onGoHome, onSave, entry, onDelete }) {
+  const isMobile = useIsMobile()
   const isEditingExisting = !!entry
   const dateLabel = entry ? formatDateLabel(new Date(entry.created_at)) : todayLabel
   // Existing entries open read-only until the user asks to edit (via the
@@ -59,7 +61,18 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
   const entryBackground = isWriting ? background : '#FBF5EA'
   const entryHeaderBorder = isWriting ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(59,70,81,0.08)'
   const entryChromeColor = isWriting ? '#FBF5EACC' : 'rgba(59,70,81,0.6)'
-  const entryToggleBg = isWriting ? 'rgba(255,255,255,0.14)' : 'rgba(59,70,81,0.06)'
+  const entryToggleBg = isMobile
+    ? isWriting ? 'rgba(255,255,255,0.16)' : 'rgba(59,70,81,0.07)'
+    : isWriting ? 'rgba(255,255,255,0.14)' : 'rgba(59,70,81,0.06)'
+  // Phone design: on the gradient, the inactive tab reads in the light text
+  // colour; on the cream speaking screen the active tab flips to dark, and so
+  // does Save.
+  const mobileTab = (tabIsWriting) => {
+    const active = tabIsWriting === isWriting
+    if (isWriting) return { background: active ? '#FBF5EA' : 'transparent', color: active ? '#3B4651' : '#FBF5EA' }
+    return { background: active ? '#3B4651' : 'transparent', color: active ? '#FBF5EA' : '#5E6670' }
+  }
+  const mobileSave = isWriting ? { background: '#FBF5EA', color: '#3B4651' } : { background: '#3B4651', color: '#FBF5EA' }
 
   // Speaking mode saves itself the moment a transcript arrives; the header
   // Save button only ever applies to writing mode.
@@ -257,8 +270,8 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
 
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', background: entryBackground, animation: 'fadeUp 0.4s ease', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)', boxSizing: 'border-box' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 'clamp(16px, 5vw, 26px) clamp(16px, 5vw, 48px)', borderBottom: entryHeaderBorder, boxSizing: 'border-box', fontFamily: "'Inter', sans-serif" }}>
-        <button type="button" onClick={handleGoHome} aria-label="Back" style={{ background: 'none', border: 'none', fontSize: 22, color: entryChromeColor, cursor: 'pointer', minWidth: 44, minHeight: 44 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: isMobile ? '12px 16px' : 'clamp(16px, 5vw, 26px) clamp(16px, 5vw, 48px)', borderBottom: entryHeaderBorder, boxSizing: 'border-box', fontFamily: "'Inter', sans-serif" }}>
+        <button type="button" onClick={handleGoHome} aria-label="Back" style={{ background: 'none', border: 'none', fontSize: 22, color: isMobile ? (isWriting ? '#FBF5EA' : '#3B4651') : entryChromeColor, cursor: 'pointer', minWidth: isMobile ? 40 : 44, minHeight: isMobile ? 40 : 44, padding: isMobile ? 0 : undefined }}>
           ←
         </button>
         {!isEditingExisting && (
@@ -268,14 +281,15 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               onClick={() => setEntryMode('writing')}
               style={{
                 fontFamily: "'Inter', sans-serif",
-                padding: 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
+                padding: isMobile ? '8px 14px' : 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
                 borderRadius: 999,
                 border: 'none',
-                fontSize: 13,
+                fontSize: isMobile ? 12.5 : 13,
                 fontWeight: 600,
                 cursor: 'pointer',
                 background: isWriting ? '#FBF5EA' : 'transparent',
                 color: isWriting ? '#3B4651' : 'rgba(59,70,81,0.5)',
+                ...(isMobile ? mobileTab(true) : {}),
               }}
             >
               Writing
@@ -285,14 +299,15 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               onClick={() => setEntryMode('speaking')}
               style={{
                 fontFamily: "'Inter', sans-serif",
-                padding: 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
+                padding: isMobile ? '8px 14px' : 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
                 borderRadius: 999,
                 border: 'none',
-                fontSize: 13,
+                fontSize: isMobile ? 12.5 : 13,
                 fontWeight: 600,
                 cursor: 'pointer',
                 background: !isWriting ? '#FBF5EA' : 'transparent',
                 color: !isWriting ? '#3B4651' : 'rgba(59,70,81,0.5)',
+                ...(isMobile ? mobileTab(false) : {}),
               }}
             >
               Speaking
@@ -327,12 +342,13 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               fontFamily: "'Inter', sans-serif",
               background: '#FBF5EA',
               color: '#3B4651',
-              border: '1px solid rgba(59,70,81,0.1)',
+              border: isMobile ? 'none' : '1px solid rgba(59,70,81,0.1)',
               borderRadius: 999,
-              padding: 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
+              padding: isMobile ? '9px 16px' : 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
               fontSize: 13,
               fontWeight: 700,
               cursor: 'pointer',
+              ...(isMobile ? mobileSave : {}),
               opacity: showingEditButton || canSave ? 1 : 0.4,
               pointerEvents: showingEditButton || canSave ? 'auto' : 'none',
             }}
@@ -343,29 +359,29 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
       </div>
 
       {isWriting && (
-        <div style={{ flex: 1, overflowY: 'auto', padding: 'clamp(16px, 6vw, 48px) clamp(16px, 6vw, 64px)', boxSizing: 'border-box', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
+        <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 14px calc(env(safe-area-inset-bottom, 0px) + 16px)' : 'clamp(16px, 6vw, 48px) clamp(16px, 6vw, 64px)', boxSizing: 'border-box', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
           <div
             onClick={enterEditMode}
             style={{
-              width: '70%',
-              minWidth: 'min(520px, 100%)',
+              width: isMobile ? '100%' : '70%',
+              minWidth: isMobile ? 0 : 'min(520px, 100%)',
               boxSizing: 'border-box',
-              maxWidth: 900,
+              maxWidth: isMobile ? 'none' : 900,
               margin: '0 auto',
               backgroundColor: '#F7F1E4',
               backgroundImage: PAPER_NOISE,
               backgroundSize: '200px 200px',
-              borderRadius: 6,
-              padding: 'clamp(24px, 6vw, 56px) clamp(20px, 6vw, 64px)',
+              borderRadius: isMobile ? 8 : 6,
+              padding: isMobile ? '28px 22px' : 'clamp(24px, 6vw, 56px) clamp(20px, 6vw, 64px)',
               boxShadow: '0 10px 40px rgba(59,70,81,0.14), inset 0 0 0 1px rgba(59,70,81,0.04)',
-              minHeight: 'min(600px, 70dvh)',
+              minHeight: isMobile ? '100%' : 'min(600px, 70dvh)',
               display: 'flex',
               flexDirection: 'column',
               boxSizing: 'border-box',
               cursor: showingEditButton ? 'text' : 'default',
             }}
           >
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, letterSpacing: 2, color: 'rgba(59,70,81,0.4)', marginBottom: 18 }}>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 11 : 12, letterSpacing: isMobile ? 1.6 : 2, textTransform: isMobile ? 'uppercase' : 'none', color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.4)', marginBottom: isMobile ? 14 : 18 }}>
               {dateLabel}
             </div>
             <input
@@ -379,9 +395,10 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
                 background: 'transparent',
                 fontFamily: "'Lora', serif",
                 fontWeight: 700,
-                fontSize: 'clamp(26px, 7vw, 38px)',
+                fontSize: isMobile ? 28 : 'clamp(26px, 7vw, 38px)',
                 color: '#2C2620',
-                marginBottom: 22,
+                marginBottom: isMobile ? 16 : 22,
+                padding: isMobile ? 0 : undefined,
                 width: '100%',
                 boxSizing: 'border-box',
               }}
@@ -397,7 +414,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
       )}
 
       {!isWriting && (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 38, padding: 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: isMobile ? 30 : 38, padding: isMobile ? '32px 24px' : 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
           <div style={{ position: 'relative', width: 'min(240px, 62vw)', height: 'min(240px, 62vw)', borderRadius: '50%', overflow: 'hidden', boxShadow: '0 20px 60px rgba(59,70,81,0.18), inset 0 0 44px rgba(255,255,255,0.25)' }}>
             <div
               ref={orbInnerRef}
@@ -420,13 +437,13 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
                   position: 'absolute',
                   inset: 0,
                   margin: 'auto',
-                  width: 44,
-                  height: 44,
+                  width: isMobile ? 72 : 44,
+                  height: isMobile ? 72 : 44,
                   border: 'none',
                   cursor: 'pointer',
                   background: 'none',
                   color: entryBackground,
-                  fontSize: 26,
+                  fontSize: isMobile ? 28 : 26,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -438,7 +455,13 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
             )}
           </div>
 
-          <div style={{ fontFamily: "'Lora', serif", fontSize: 24, fontWeight: 600, color: '#3B4651' }}>{formatSeconds(recordedSeconds)}</div>
+          <div style={{ fontFamily: "'Lora', serif", fontSize: isMobile ? 26 : 24, fontWeight: 600, color: '#3B4651' }}>{formatSeconds(recordedSeconds)}</div>
+
+          {isMobile && !transcribing && !error && (
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#5E6670', textAlign: 'center' }}>
+              {recording ? 'Listening… tap to stop' : 'Tap the orb and start talking'}
+            </div>
+          )}
 
           {transcribing && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: "'Inter', sans-serif", color: 'rgba(59,70,81,0.6)', fontSize: 14 }}>

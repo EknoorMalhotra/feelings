@@ -7,3 +7,11 @@
   outline: none;
   white-space: pre-wrap;
 }
+
+@media (max-width: 640px) {
+  .tiptap-editor .ProseMirror {
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 50vh;
+  }
+}

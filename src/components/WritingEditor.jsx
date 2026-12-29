@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import useIsMobile from '../hooks/useIsMobile'
 import '../styles/editor.css'
 
 const TOOLBAR_BUTTONS = [
@@ -12,6 +13,7 @@ const TOOLBAR_BUTTONS = [
 // Tiptap-backed replacement for the prototype's contenteditable +
 // document.execCommand formatting toolbar. Body is stored as Tiptap JSON.
 const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initialContent, editable = true }, ref) {
+  const isMobile = useIsMobile()
   const editor = useEditor({
     extensions: [StarterKit],
     content: initialContent,
@@ -33,7 +35,7 @@ const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initi
   return (
     <>
       {editable && (
-      <div style={{ display: 'flex', gap: 8, marginBottom: 26, paddingBottom: 22, borderBottom: '1px solid rgba(59,70,81,0.1)' }}>
+      <div style={{ display: 'flex', gap: 8, marginBottom: isMobile ? 18 : 26, paddingBottom: isMobile ? 16 : 22, borderBottom: '1px solid rgba(59,70,81,0.1)' }}>
         {TOOLBAR_BUTTONS.map(({ label, command, mark, style }) => (
           <button
             key={command}
@@ -44,9 +46,10 @@ const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initi
             }}
             style={{
               fontFamily: "'Inter', sans-serif",
-              width: 34,
-              height: 34,
-              borderRadius: 8,
+              width: isMobile ? 40 : 34,
+              height: isMobile ? 40 : 34,
+              borderRadius: isMobile ? 10 : 8,
+              fontSize: isMobile ? 15 : undefined,
               border: 'none',
               background: editor.isActive(mark) ? 'rgba(59,70,81,0.16)' : 'rgba(59,70,81,0.06)',
               cursor: 'pointer',
@@ -67,9 +70,9 @@ const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initi
               top: 0,
               left: 0,
               fontFamily: "'Courier Prime', monospace",
-              fontSize: 17,
-              lineHeight: 1.85,
-              color: 'rgba(59,70,81,0.3)',
+              fontSize: isMobile ? 16 : 17,
+              lineHeight: isMobile ? 1.8 : 1.85,
+              color: isMobile ? 'rgba(59,70,81,0.38)' : 'rgba(59,70,81,0.3)',
               pointerEvents: 'none',
             }}
           >
