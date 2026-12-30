@@ -1,5 +1,6 @@
 import { MOODS } from '../lib/moods'
 import useIsMobile from '../hooks/useIsMobile'
+import { color, slateAt, font, overlay, radius, shadow, size, space } from '../lib/theme'
 
 // Ported from the HTML prototype's check-in modal.
 export default function CheckinModal({ name, selectedMood, onSelectMood, onConfirm, onClose }) {
@@ -12,7 +13,7 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
       style={{
         position: 'absolute',
         inset: 0,
-        background: 'rgba(59,70,81,0.45)',
+        background: overlay.modal,
         ...(isMobile ? { WebkitBackdropFilter: 'blur(3px)', backdropFilter: 'blur(3px)', padding: 20, boxSizing: 'border-box' } : {}),
         display: 'flex',
         alignItems: 'center',
@@ -29,10 +30,10 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
           maxHeight: 'calc(100dvh - 32px)',
           overflowY: 'auto',
           boxSizing: 'border-box',
-          background: '#FBF5EA',
-          borderRadius: 26,
+          background: color.cream,
+          borderRadius: radius.modal,
           padding: isMobile ? '14px 20px 32px' : '16px clamp(20px, 6vw, 36px) clamp(24px, 6vw, 36px)',
-          boxShadow: '0 30px 70px rgba(0,0,0,0.28)',
+          boxShadow: shadow.modal,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -46,10 +47,10 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
             style={{
               background: 'none',
               border: 'none',
-              fontSize: 18,
-              color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.5)',
+              fontSize: size.cardTitle,
+              color: isMobile ? color.slateSoft : slateAt(0.5),
               cursor: 'pointer',
-              padding: isMobile ? 0 : 8,
+              padding: isMobile ? 0 : space.sm,
               ...(isMobile ? { width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' } : {}),
             }}
           >
@@ -58,10 +59,10 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
         </div>
         <div
           style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 12,
+            fontFamily: font.ui,
+            fontSize: size.small,
             letterSpacing: 2,
-            color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.5)',
+            color: isMobile ? color.slateSoft : slateAt(0.5),
             marginTop: isMobile ? -14 : -16,
             textAlign: 'center',
           }}
@@ -80,8 +81,8 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
                 style={{
                   width: isMobile ? 56 : 'clamp(40px, 12.5vw, 56px)',
                   height: isMobile ? 56 : 'clamp(40px, 12.5vw, 56px)',
-                  borderRadius: '50%',
-                  border: selected ? `2px solid ${m.color}` : '2px solid rgba(59,70,81,0.25)',
+                  borderRadius: radius.circle,
+                  border: selected ? `2px solid ${m.color}` : `2px solid ${slateAt(0.25)}`,
                   background: selected ? m.color : 'transparent',
                   display: 'flex',
                   alignItems: 'center',
@@ -97,7 +98,7 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
                   <path
                     d={m.iconPath}
                     fill="none"
-                    stroke={selected ? '#FBF5EA' : isMobile ? 'rgba(59,70,81,0.45)' : 'rgba(59,70,81,0.4)'}
+                    stroke={selected ? color.cream : isMobile ? slateAt(0.45) : slateAt(0.4)}
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -114,11 +115,11 @@ export default function CheckinModal({ name, selectedMood, onSelectMood, onConfi
           aria-label="Continue"
           disabled={!hasSelectedMood}
           style={{
-            marginTop: 4,
+            marginTop: space.xs,
             background: 'none',
             border: 'none',
-            color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.5)',
-            fontSize: 26,
+            color: isMobile ? color.slateSoft : slateAt(0.5),
+            fontSize: size.large,
             ...(isMobile ? { width: 48, height: 40, padding: 0 } : {}),
             cursor: 'pointer',
             display: 'flex',

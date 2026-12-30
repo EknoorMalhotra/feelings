@@ -3,6 +3,7 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import useIsMobile from '../hooks/useIsMobile'
 import '../styles/editor.css'
+import { color, slateAt, font, radius, size, space } from '../lib/theme'
 
 const TOOLBAR_BUTTONS = [
   { label: 'B', command: 'toggleBold', mark: 'bold', style: { fontWeight: 700 } },
@@ -35,7 +36,7 @@ const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initi
   return (
     <>
       {editable && (
-      <div style={{ display: 'flex', gap: 8, marginBottom: isMobile ? 18 : 26, paddingBottom: isMobile ? 16 : 22, borderBottom: '1px solid rgba(59,70,81,0.1)' }}>
+      <div style={{ display: 'flex', gap: space.sm, marginBottom: isMobile ? 18 : 26, paddingBottom: isMobile ? space.lg : 22, borderBottom: `1px solid ${slateAt(0.1)}` }}>
         {TOOLBAR_BUTTONS.map(({ label, command, mark, style }) => (
           <button
             key={command}
@@ -45,15 +46,15 @@ const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initi
               editor.chain().focus()[command]().run()
             }}
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: font.ui,
               width: isMobile ? 40 : 34,
               height: isMobile ? 40 : 34,
-              borderRadius: isMobile ? 10 : 8,
-              fontSize: isMobile ? 15 : undefined,
+              borderRadius: isMobile ? radius.control : radius.toolbar,
+              fontSize: isMobile ? size.lead : undefined,
               border: 'none',
-              background: editor.isActive(mark) ? 'rgba(59,70,81,0.16)' : 'rgba(59,70,81,0.06)',
+              background: editor.isActive(mark) ? slateAt(0.16) : slateAt(0.06),
               cursor: 'pointer',
-              color: '#3B4651',
+              color: color.slate,
               ...style,
             }}
           >
@@ -62,17 +63,17 @@ const WritingEditor = forwardRef(function WritingEditor({ onContentChange, initi
         ))}
       </div>
       )}
-      <div className="tiptap-editor" style={{ position: 'relative', flex: 1 }}>
+      <div className="tiptap-editor" style={{ '--journal-font': font.journal, '--journal-ink': color.espresso, position: 'relative', flex: 1 }}>
         {editor.isEmpty && (
           <div
             style={{
               position: 'absolute',
               top: 0,
               left: 0,
-              fontFamily: "'Courier Prime', monospace",
-              fontSize: isMobile ? 16 : 17,
+              fontFamily: font.journal,
+              fontSize: isMobile ? size.input : size.journal,
               lineHeight: isMobile ? 1.8 : 1.85,
-              color: isMobile ? 'rgba(59,70,81,0.38)' : 'rgba(59,70,81,0.3)',
+              color: isMobile ? slateAt(0.38) : slateAt(0.3),
               pointerEvents: 'none',
             }}
           >

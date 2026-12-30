@@ -11,6 +11,7 @@ import Intro from '../components/Intro'
 import Home from '../components/Home'
 import CheckinModal from '../components/CheckinModal'
 import Entry from '../components/Entry'
+import { color, font } from '../lib/theme'
 
 const INTRO_AUTO_ADVANCE_MS = 15000
 const TOAST_DURATION_MS = 2600
@@ -117,9 +118,9 @@ export default function JournalApp() {
         width: '100vw',
         height: '100dvh',
         overflow: 'hidden',
-        background: '#F3E8D6',
-        fontFamily: "'Work Sans', sans-serif",
-        color: '#3B4651',
+        background: color.sand,
+        fontFamily: font.ui,
+        color: color.slate,
         boxSizing: 'border-box',
       }}
     >

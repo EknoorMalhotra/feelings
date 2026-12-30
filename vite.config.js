@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { color } from './src/lib/theme.js'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,8 +14,8 @@ export default defineConfig({
         name: 'Feelings',
         short_name: 'Feelings',
         description: 'A private, ad-free, subscription-free journal.',
-        theme_color: '#F3E8D6',
-        background_color: '#F3E8D6',
+        theme_color: color.sand,
+        background_color: color.sand,
         display: 'standalone',
         start_url: '/',
         scope: '/',

@@ -3,6 +3,7 @@ import { MOODS, moodConfig } from '../lib/moods'
 import { buildMonthGrid, buildMonthRange, groupEntriesByDay, longestStreakInRange } from '../lib/calendar'
 import { useIsShort } from '../hooks/useIsMobile'
 import { entrySnippet, extractText } from '../lib/tiptapText'
+import { color, slateAt, creamAt, espressoAt, whiteAt, font, overlay, radius, shadow, size, space, onGradient, calendarGap } from '../lib/theme'
 
 const YEAR_MONTHS = 12
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
@@ -121,13 +122,13 @@ export default function MobileHome({
     boxSizing: 'border-box',
   }
 
-  const muted = textColor + 'CC'
-  const faint = textColor + '99'
+  const muted = textColor + onGradient.mobile.muted
+  const faint = textColor + onGradient.mobile.faint
 
   const circleBtn = {
     width: 38,
     height: 38,
-    borderRadius: '50%',
+    borderRadius: radius.circle,
     border: `1px solid ${faint}`,
     color: textColor,
     display: 'flex',
@@ -139,24 +140,24 @@ export default function MobileHome({
   }
 
   const tabStyle = (active) => ({
-    fontFamily: "'Inter', sans-serif",
+    fontFamily: font.ui,
     padding: '6px 14px',
-    borderRadius: 999,
+    borderRadius: radius.pill,
     border: 'none',
-    fontSize: 11.5,
+    fontSize: size.legend,
     fontWeight: 600,
     letterSpacing: 0.3,
     cursor: 'pointer',
-    background: active ? '#FBF5EA' : 'transparent',
-    color: active ? '#3B4651' : textColor,
+    background: active ? color.cream : 'transparent',
+    color: active ? color.slate : textColor,
   })
 
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background, animation: 'fadeUp 0.45s ease' }}>
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', overflowY: isShort ? 'auto' : 'hidden', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none' }}>
       <div style={{ ...column, flex: 'none', padding: `max(${isShort ? 16 : 40}px, calc(env(safe-area-inset-top, 0px) + 12px)) 22px 0` }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-          <div style={{ display: 'inline-flex', background: 'rgba(255,255,255,0.14)', borderRadius: 999, padding: 3, gap: 2 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.md }}>
+          <div style={{ display: 'inline-flex', background: whiteAt(0.14), borderRadius: radius.pill, padding: 3, gap: 2 }}>
             <button type="button" onClick={() => setViewMode('month')} style={tabStyle(!isYearView)}>Monthly</button>
             <button type="button" onClick={() => setViewMode('year')} style={tabStyle(isYearView)}>Annual</button>
           </div>
@@ -164,10 +165,10 @@ export default function MobileHome({
             type="button"
             onClick={toggleSearch}
             aria-label={searchOpen ? 'Close search' : 'Search entries'}
-            style={{ ...circleBtn, background: searchOpen ? 'rgba(255,255,255,0.18)' : 'transparent' }}
+            style={{ ...circleBtn, background: searchOpen ? whiteAt(0.18) : 'transparent' }}
           >
             {searchOpen ? (
-              <span aria-hidden="true" style={{ fontSize: 15, lineHeight: 1 }}>✕</span>
+              <span aria-hidden="true" style={{ fontSize: size.lead, lineHeight: 1 }}>✕</span>
             ) : (
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                 <circle cx="10.5" cy="10.5" r="6.5" />
@@ -179,8 +180,8 @@ export default function MobileHome({
 
         {searchOpen && (
           <div style={{ position: 'relative', marginTop: 14, animation: 'fadeIn 0.2s ease' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#FBF5EA', borderRadius: 14, padding: '12px 16px', boxSizing: 'border-box' }}>
-              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(59,70,81,0.55)" strokeWidth="2.2" strokeLinecap="round">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: color.cream, borderRadius: radius.tile, padding: '12px 16px', boxSizing: 'border-box' }}>
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={slateAt(0.55)} strokeWidth="2.2" strokeLinecap="round">
                 <circle cx="10.5" cy="10.5" r="6.5" />
                 <path d="M15.5 15.5 L21 21" />
               </svg>
@@ -190,11 +191,11 @@ export default function MobileHome({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search entries"
-                style={{ border: 'none', outline: 'none', background: 'transparent', fontFamily: "'Inter', sans-serif", fontSize: 16, color: '#3B4651', flex: 1, minWidth: 0 }}
+                style={{ border: 'none', outline: 'none', background: 'transparent', fontFamily: font.ui, fontSize: size.input, color: color.slate, flex: 1, minWidth: 0 }}
               />
             </div>
             {showSearchResults && (
-              <div style={{ position: 'absolute', top: 56, left: 0, right: 0, background: '#FBF5EA', borderRadius: 16, boxShadow: '0 16px 40px rgba(0,0,0,0.28)', padding: 6, zIndex: 8, maxHeight: '50vh', overflowY: 'auto', boxSizing: 'border-box' }}>
+              <div style={{ position: 'absolute', top: 56, left: 0, right: 0, background: color.cream, borderRadius: radius.panel, boxShadow: shadow.menuMobile, padding: 6, zIndex: 8, maxHeight: '50vh', overflowY: 'auto', boxSizing: 'border-box' }}>
                 {searchResults.map(({ entry, dateLabel }) => {
                   const cfg = moodConfig(entry.mood)
                   return (
@@ -207,20 +208,20 @@ export default function MobileHome({
                         setSearchQuery('')
                         setSearchOpen(false)
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', minHeight: 52, textAlign: 'left', background: 'none', border: 'none', padding: '10px 12px', borderRadius: 10, cursor: 'pointer', boxSizing: 'border-box' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: space.md, width: '100%', minHeight: 52, textAlign: 'left', background: 'none', border: 'none', padding: '10px 12px', borderRadius: radius.control, cursor: 'pointer', boxSizing: 'border-box' }}
                     >
-                      <span aria-hidden="true" style={{ width: 12, height: 12, borderRadius: '50%', background: cfg?.color ?? 'rgba(59,70,81,0.2)', flex: 'none' }} />
+                      <span aria-hidden="true" style={{ width: 12, height: 12, borderRadius: radius.circle, background: cfg?.color ?? slateAt(0.2), flex: 'none' }} />
                       <span style={{ flex: 1, minWidth: 0, display: 'block' }}>
-                        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, color: '#2C2620', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <span style={{ display: 'block', fontFamily: font.ui, fontSize: size.body, fontWeight: 600, color: color.espresso, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {entry.title || 'Untitled entry'}
                         </span>
-                        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 12, color: '#5E6670', marginTop: 2 }}>{dateLabel}</span>
+                        <span style={{ display: 'block', fontFamily: font.ui, fontSize: size.small, color: color.slateMid, marginTop: 2 }}>{dateLabel}</span>
                       </span>
                     </button>
                   )
                 })}
                 {noSearchResults && (
-                  <div style={{ padding: '18px 12px', fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#5E6670', textAlign: 'center' }}>No entries found</div>
+                  <div style={{ padding: '18px 12px', fontFamily: font.ui, fontSize: size.body, color: color.slateMid, textAlign: 'center' }}>No entries found</div>
                 )}
               </div>
             )}
@@ -228,24 +229,24 @@ export default function MobileHome({
         )}
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 20 }}>
-          <button type="button" onClick={() => step(-1)} aria-label="Previous" style={{ ...circleBtn, background: 'transparent', fontSize: 18, lineHeight: 1 }}>‹</button>
-          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, fontWeight: 600, color: textColor, whiteSpace: 'nowrap', textAlign: 'center' }}>{periodLabel}</div>
+          <button type="button" onClick={() => step(-1)} aria-label="Previous" style={{ ...circleBtn, background: 'transparent', fontSize: size.cardTitle, lineHeight: 1 }}>‹</button>
+          <div style={{ fontFamily: font.ui, fontSize: size.input, fontWeight: 600, color: textColor, whiteSpace: 'nowrap', textAlign: 'center' }}>{periodLabel}</div>
           <button
             type="button"
             onClick={() => step(1)}
             disabled={isAtCurrent}
             aria-label="Next"
-            style={{ ...circleBtn, background: 'transparent', fontSize: 18, lineHeight: 1, opacity: isAtCurrent ? 0.3 : 0.95, pointerEvents: isAtCurrent ? 'none' : 'auto' }}
+            style={{ ...circleBtn, background: 'transparent', fontSize: size.cardTitle, lineHeight: 1, opacity: isAtCurrent ? 0.3 : 0.95, pointerEvents: isAtCurrent ? 'none' : 'auto' }}
           >
             ›
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8, marginTop: 14, padding: '12px 14px', background: 'rgba(251,245,234,0.1)', border: '1px solid rgba(251,245,234,0.18)', borderRadius: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: space.sm, marginTop: 14, padding: '12px 14px', background: creamAt(0.1), border: `1px solid ${creamAt(0.18)}`, borderRadius: radius.panel }}>
           {homeStats.map((st) => (
             <div key={st.label} style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 9, fontWeight: 600, letterSpacing: 1, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: muted }}>{st.label}</div>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 400, color: textColor, marginTop: 3, whiteSpace: 'nowrap' }}>{st.value}</div>
+              <div style={{ fontFamily: font.ui, fontSize: size.micro, fontWeight: 600, letterSpacing: 1, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: muted }}>{st.label}</div>
+              <div style={{ fontFamily: font.ui, fontSize: size.lead, fontWeight: 400, color: textColor, marginTop: 3, whiteSpace: 'nowrap' }}>{st.value}</div>
             </div>
           ))}
         </div>
@@ -253,14 +254,14 @@ export default function MobileHome({
 
       <div style={{ ...column, ...(isShort ? { flex: 'none' } : { flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none' }), padding: '30px 22px calc(env(safe-area-inset-bottom, 0px) + 104px)' }}>
         {entries.length === 0 ? (
-          <div style={{ background: '#FBF5EA', border: '1px solid rgba(59,70,81,0.08)', borderRadius: 22, padding: '40px 24px', textAlign: 'center', boxShadow: '0 2px 20px rgba(59,70,81,0.06)', boxSizing: 'border-box', animation: 'fadeUp 0.3s ease' }}>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 22 }}>
+          <div style={{ background: color.cream, border: `1px solid ${slateAt(0.08)}`, borderRadius: radius.emptyState, padding: '40px 24px', textAlign: 'center', boxShadow: shadow.emptyState, boxSizing: 'border-box', animation: 'fadeUp 0.3s ease' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: space.sm, marginBottom: 22 }}>
               {MOODS.map((m) => (
-                <div key={m.value} style={{ width: 12, height: 12, borderRadius: '50%', background: m.color }} />
+                <div key={m.value} style={{ width: 12, height: 12, borderRadius: radius.circle, background: m.color }} />
               ))}
             </div>
-            <div style={{ fontFamily: "'Bodoni Moda', serif", fontSize: 24, fontWeight: 500, color: '#2C2620' }}>Nothing here yet</div>
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: 'rgba(59,70,81,0.6)', marginTop: 10, lineHeight: 1.6 }}>
+            <div style={{ fontFamily: font.display, fontSize: size.heading, fontWeight: 500, color: color.espresso }}>Nothing here yet</div>
+            <div style={{ fontFamily: font.ui, fontSize: size.body, color: slateAt(0.6), marginTop: 10, lineHeight: 1.6 }}>
               Tap the + button below whenever a feeling's worth writing down.
             </div>
           </div>
@@ -274,11 +275,11 @@ export default function MobileHome({
                     type="button"
                     onClick={() => goToMonth(grid.year, grid.monthIndex)}
                     aria-label={`${grid.label}, ${grid.entryCount} ${grid.entryCount === 1 ? 'entry' : 'entries'}`}
-                    style={{ background: 'rgba(251,245,234,0.12)', border: '1px solid rgba(251,245,234,0.22)', borderRadius: 14, padding: '10px 9px', display: 'flex', flexDirection: 'column', gap: 7, boxSizing: 'border-box', cursor: 'pointer', textAlign: 'left', font: 'inherit', minWidth: 0 }}
+                    style={{ background: creamAt(0.12), border: `1px solid ${creamAt(0.22)}`, borderRadius: radius.tile, padding: '10px 9px', display: 'flex', flexDirection: 'column', gap: 7, boxSizing: 'border-box', cursor: 'pointer', textAlign: 'left', font: 'inherit', minWidth: 0 }}
                   >
-                    <span style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 4, width: '100%' }}>
-                      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: 0.3, whiteSpace: 'nowrap', color: textColor }}>{fullShort(grid)}</span>
-                      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 500, whiteSpace: 'nowrap', color: muted }}>{grid.entryCount === 0 ? '—' : grid.entryCount}</span>
+                    <span style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: space.xs, width: '100%' }}>
+                      <span style={{ fontFamily: font.ui, fontSize: size.caption, fontWeight: 700, letterSpacing: 0.3, whiteSpace: 'nowrap', color: textColor }}>{fullShort(grid)}</span>
+                      <span style={{ fontFamily: font.ui, fontSize: size.overline, fontWeight: 500, whiteSpace: 'nowrap', color: muted }}>{grid.entryCount === 0 ? '—' : grid.entryCount}</span>
                     </span>
                     <span style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 2, width: '100%' }}>
                       {Array.from({ length: 42 }, (_, i) => grid.cells[i] ?? null).map((cell, i) => {
@@ -290,9 +291,9 @@ export default function MobileHome({
                               display: 'block',
                               width: '100%',
                               aspectRatio: '1',
-                              borderRadius: '50%',
-                              background: !cell ? 'transparent' : hasEntry ? cell.moodCfg.color : 'rgba(44,38,32,0.16)',
-                              boxShadow: hasEntry ? '0 0 0 0.5px rgba(251,245,234,0.9)' : 'none',
+                              borderRadius: radius.circle,
+                              background: !cell ? 'transparent' : hasEntry ? cell.moodCfg.color : espressoAt(0.16),
+                              boxShadow: hasEntry ? shadow.moodRingHair : 'none',
                             }}
                           />
                         )
@@ -303,12 +304,12 @@ export default function MobileHome({
               </div>
             ) : (
               <>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 7, margin: '0 0 8px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: calendarGap.mobile, margin: '0 0 8px' }}>
                   {WEEKDAYS.map((wd, i) => (
-                    <div key={i} style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: 0.8, textAlign: 'center', color: muted }}>{wd}</div>
+                    <div key={i} style={{ fontFamily: font.ui, fontSize: size.overline, fontWeight: 600, letterSpacing: 0.8, textAlign: 'center', color: muted }}>{wd}</div>
                   ))}
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 7 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: calendarGap.mobile }}>
                   {monthGrid.cells.map((cell, i) => {
                     if (!cell) return <div key={i} />
                     const hasEntry = cell.dayEntries.length > 0
@@ -325,17 +326,17 @@ export default function MobileHome({
                           alignItems: 'center',
                           justifyContent: 'center',
                           padding: 0,
-                          borderRadius: 10,
-                          background: hasEntry ? cell.moodCfg.color + '80' : 'rgba(251,245,234,0.1)',
+                          borderRadius: radius.control,
+                          background: hasEntry ? cell.moodCfg.color + onGradient.moodTile : creamAt(0.1),
                           border: 'none',
-                          boxShadow: cell.isToday ? '0 0 0 2px rgba(255,255,255,0.95)' : hasEntry ? 'none' : 'inset 0 0 0 1px rgba(251,245,234,0.14)',
+                          boxShadow: cell.isToday ? shadow.todayTile : hasEntry ? 'none' : shadow.emptyTile,
                           cursor: hasEntry ? 'pointer' : 'default',
                           boxSizing: 'border-box',
                           font: 'inherit',
                           minWidth: 0,
                         }}
                       >
-                        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: hasEntry ? '#1F1A15' : textColor, fontWeight: cell.isToday ? 700 : hasEntry ? 600 : 500 }}>
+                        <span style={{ fontFamily: font.ui, fontSize: size.small, color: hasEntry ? color.tileNumber : textColor, fontWeight: cell.isToday ? 700 : hasEntry ? 600 : 500 }}>
                           {cell.day}
                         </span>
                       </button>
@@ -345,15 +346,15 @@ export default function MobileHome({
               </>
             )}
 
-            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px 18px', marginTop: 24 }}>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px 18px', marginTop: space.xl }}>
               {MOODS.map((m) => (
-                <div key={m.value} style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 500, color: muted }}>
-                  <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: 3, background: m.color, flex: 'none' }} />
+                <div key={m.value} style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: font.ui, fontSize: size.small, fontWeight: 500, color: muted }}>
+                  <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: radius.swatch, background: m.color, flex: 'none' }} />
                   {m.label}
                 </div>
               ))}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 500, color: muted }}>
-                <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: 3, background: 'rgba(251,245,234,0.12)', boxShadow: 'inset 0 0 0 1px rgba(251,245,234,0.3)', flex: 'none' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: font.ui, fontSize: size.small, fontWeight: 500, color: muted }}>
+                <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: radius.swatch, background: creamAt(0.12), boxShadow: shadow.emptySwatch, flex: 'none' }} />
                 No entry
               </div>
             </div>
@@ -374,19 +375,19 @@ export default function MobileHome({
             display: 'flex',
             alignItems: 'center',
             gap: 10,
-            background: '#2C2620',
-            color: '#FBF5EA',
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 13,
+            background: color.espresso,
+            color: color.cream,
+            fontFamily: font.ui,
+            fontSize: size.label,
             fontWeight: 500,
             padding: '12px 20px',
-            borderRadius: 999,
-            boxShadow: '0 14px 32px rgba(0,0,0,0.28)',
+            borderRadius: radius.pill,
+            boxShadow: shadow.toast,
             animation: 'fadeUp 0.3s ease',
             whiteSpace: 'nowrap',
           }}
         >
-          <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: '50%', background: toastMoodCfg?.color ?? '#D9A02E', flexShrink: 0 }} />
+          <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: radius.circle, background: toastMoodCfg?.color ?? color.amber, flexShrink: 0 }} />
           Feelings acknowledged!
         </div>
       )}
@@ -400,20 +401,20 @@ export default function MobileHome({
             zIndex: 10,
             display: 'flex',
             alignItems: 'center',
-            gap: 8,
-            background: '#FBF5EA',
-            border: '1px solid rgba(59,70,81,0.1)',
-            borderRadius: 999,
+            gap: space.sm,
+            background: color.cream,
+            border: `1px solid ${slateAt(0.1)}`,
+            borderRadius: radius.pill,
             padding: '10px 16px',
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 12,
+            fontFamily: font.ui,
+            fontSize: size.small,
             fontWeight: 500,
-            color: 'rgba(59,70,81,0.6)',
-            boxShadow: '0 2px 10px rgba(59,70,81,0.08)',
+            color: slateAt(0.6),
+            boxShadow: shadow.pill,
             animation: 'fadeUp 0.3s ease',
           }}
         >
-          <div style={{ width: 12, height: 12, border: '2px solid rgba(59,70,81,0.2)', borderTopColor: '#B46A4F', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+          <div style={{ width: 12, height: 12, border: `2px solid ${slateAt(0.2)}`, borderTopColor: color.rust, borderRadius: radius.circle, animation: 'spin 0.8s linear infinite' }} />
           Syncing to Drive…
         </div>
       )}
@@ -429,18 +430,18 @@ export default function MobileHome({
           zIndex: 10,
           width: 62,
           height: 62,
-          borderRadius: '50%',
-          background: '#FBF5EA',
+          borderRadius: radius.circle,
+          background: color.cream,
           border: 'none',
-          color: '#3B4651',
-          fontSize: 30,
+          color: color.slate,
+          fontSize: size.plus,
           fontWeight: 300,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
           lineHeight: 1,
-          boxShadow: '0 12px 30px rgba(0,0,0,0.3)',
+          boxShadow: shadow.plus,
         }}
       >
         +
@@ -452,7 +453,7 @@ export default function MobileHome({
             type="button"
             onClick={() => setActiveDayKey(null)}
             aria-label="Close entry"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none', padding: 0, background: 'rgba(20,16,12,0.45)', cursor: 'pointer', animation: 'fadeIn 0.2s ease' }}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none', padding: 0, background: overlay.sheet, cursor: 'pointer', animation: 'fadeIn 0.2s ease' }}
           />
           <div
             style={{
@@ -462,15 +463,15 @@ export default function MobileHome({
               bottom: 0,
               maxHeight: '70dvh',
               overflowY: 'auto',
-              background: '#FBF5EA',
-              borderRadius: '24px 24px 0 0',
+              background: color.cream,
+              borderRadius: radius.sheet,
               padding: '10px 24px calc(env(safe-area-inset-bottom, 0px) + 32px)',
-              boxShadow: '0 -18px 44px rgba(0,0,0,0.24)',
+              boxShadow: shadow.sheet,
               animation: 'sheetUp 0.3s cubic-bezier(.2,.8,.2,1)',
               boxSizing: 'border-box',
             }}
           >
-            <div aria-hidden="true" style={{ width: 40, height: 4, borderRadius: 2, background: 'rgba(59,70,81,0.2)', margin: '0 auto 20px' }} />
+            <div aria-hidden="true" style={{ width: 40, height: 4, borderRadius: radius.grip, background: slateAt(0.2), margin: '0 auto 20px' }} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               {activeDayEntries.map((entry, i) => {
                 const cfg = moodConfig(entry.mood)
@@ -479,13 +480,13 @@ export default function MobileHome({
                     key={entry.id}
                     type="button"
                     onClick={() => onOpenEntry(entry)}
-                    style={{ background: 'none', border: 'none', padding: 0, paddingTop: i > 0 ? 18 : 0, borderTop: i > 0 ? '1px solid rgba(59,70,81,0.1)' : 'none', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}
+                    style={{ background: 'none', border: 'none', padding: 0, paddingTop: i > 0 ? 18 : 0, borderTop: i > 0 ? `1px solid ${slateAt(0.1)}` : 'none', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
-                      <span aria-hidden="true" style={{ width: 13, height: 13, borderRadius: '50%', background: cfg?.color ?? 'rgba(59,70,81,0.2)', flex: 'none' }} />
-                      <div style={{ fontFamily: "'Bodoni Moda', serif", fontWeight: 500, fontSize: 18, color: '#2C2620' }}>{entry.title || 'Untitled entry'}</div>
+                      <span aria-hidden="true" style={{ width: 13, height: 13, borderRadius: radius.circle, background: cfg?.color ?? slateAt(0.2), flex: 'none' }} />
+                      <div style={{ fontFamily: font.display, fontWeight: 500, fontSize: size.cardTitle, color: color.espresso }}>{entry.title || 'Untitled entry'}</div>
                     </div>
-                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, color: '#6B7178', marginTop: 9, lineHeight: 1.55 }}>{entrySnippet(entry)}</div>
+                    <div style={{ fontFamily: font.ui, fontSize: size.tab, color: color.slateSoft, marginTop: 9, lineHeight: 1.55 }}>{entrySnippet(entry)}</div>
                   </button>
                 )
               })}

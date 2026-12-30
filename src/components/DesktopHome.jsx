@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react'
 import { MOODS, moodConfig } from '../lib/moods'
 import { buildMonthGrid, buildMonthRange, groupEntriesByDay, longestStreakInRange } from '../lib/calendar'
 import { entrySnippet, extractText } from '../lib/tiptapText'
-import useIsMobile from '../hooks/useIsMobile'
 import MonthGrid from './home/MonthGrid'
 import YearView from './home/YearView'
+import { color, slateAt, espressoAt, whiteAt, font, radius, shadow, size, space, onGradient } from '../lib/theme'
 
 const YEAR_MONTHS = 13 // M-12 through M-0
 
@@ -21,7 +21,6 @@ export default function DesktopHome({
   showToast,
   toastMoodCfg,
 }) {
-  const isMobile = useIsMobile()
   const [searchQuery, setSearchQuery] = useState('')
   const [viewMode, setViewMode] = useState('month') // 'month' | 'year'
   const today = new Date()
@@ -108,18 +107,18 @@ export default function DesktopHome({
         .sort((a, b) => b.created_at.localeCompare(a.created_at))
     : []
 
-  const homeTextColorMuted = textColor + 'B3'
-  const homeTextColorFaint = textColor + '80'
+  const homeTextColorMuted = textColor + onGradient.desktop.muted
+  const homeTextColorFaint = textColor + onGradient.desktop.faint
 
   const navBtnStyle = {
-    width: isMobile ? 38 : 30,
-    height: isMobile ? 38 : 30,
-    borderRadius: '50%',
+    width: 30,
+    height: 30,
+    borderRadius: radius.circle,
     border: `1px solid ${homeTextColorFaint}`,
     background: 'transparent',
     color: textColor,
-    fontFamily: "'Inter', sans-serif",
-    fontSize: 14,
+    fontFamily: font.ui,
+    fontSize: size.body,
     lineHeight: 1,
     display: 'flex',
     alignItems: 'center',
@@ -145,32 +144,30 @@ export default function DesktopHome({
           display: 'flex',
           flexDirection: 'column',
           overflowY: 'auto',
-          padding: isMobile
-            ? 'calc(14px + env(safe-area-inset-top, 0px)) 16px calc(88px + env(safe-area-inset-bottom, 0px))'
-            : '18px 24px 12px',
+          padding: '18px 24px 12px',
           boxSizing: 'border-box',
         }}
       >
-      <div style={{ flex: 'none', display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 28, rowGap: 12, marginBottom: 14 }}>
-        <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', flexWrap: 'wrap', gap: isMobile ? 12 : '14px 22px', minWidth: 0 }}>
-          <div style={{ display: 'flex', background: 'rgba(255,255,255,0.16)', borderRadius: 999, padding: 4, gap: 4 }}>
+      <div style={{ flex: 'none', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 28, rowGap: space.md, marginBottom: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: '14px 22px', minWidth: 0 }}>
+          <div style={{ display: 'flex', background: whiteAt(0.16), borderRadius: radius.pill, padding: space.xs, gap: space.xs }}>
             {['month', 'year'].map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setViewMode(mode)}
                 style={{
-                  fontFamily: "'Inter', sans-serif",
-                  flex: isMobile ? 1 : 'none',
-                  padding: isMobile ? '11px 22px' : '9px 22px',
-                  borderRadius: 999,
+                  fontFamily: font.ui,
+                  flex: 'none',
+                  padding: '9px 22px',
+                  borderRadius: radius.pill,
                   border: 'none',
-                  fontSize: 12.5,
+                  fontSize: size.tab,
                   fontWeight: 600,
                   letterSpacing: 0.4,
                   cursor: 'pointer',
-                  background: viewMode === mode ? '#FBF5EA' : 'transparent',
-                  color: viewMode === mode ? '#3B4651' : homeTextColorMuted,
+                  background: viewMode === mode ? color.cream : 'transparent',
+                  color: viewMode === mode ? color.slate : homeTextColorMuted,
                   transition: 'background 0.15s ease, color 0.15s ease',
                 }}
               >
@@ -179,11 +176,11 @@ export default function DesktopHome({
             ))}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: isMobile ? 'space-between' : 'flex-start', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: space.md }}>
             <button type="button" onClick={() => step(-1)} aria-label="Previous" style={{ ...navBtnStyle, cursor: 'pointer' }}>
               ‹
             </button>
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 17, fontWeight: 600, color: textColor, minWidth: isMobile ? 0 : isYearView ? 190 : 150, flex: isMobile ? 1 : 'none', whiteSpace: 'nowrap', textAlign: 'center' }}>
+            <div style={{ fontFamily: font.ui, fontSize: size.journal, fontWeight: 600, color: textColor, minWidth: isYearView ? 190 : 150, flex: 'none', whiteSpace: 'nowrap', textAlign: 'center' }}>
               {periodLabel}
             </div>
             <button
@@ -198,31 +195,31 @@ export default function DesktopHome({
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, flex: isMobile ? 'none' : '0 1 auto', justifyContent: 'flex-end' }}>
-          <div style={{ position: 'relative', flex: isMobile ? '1 1 auto' : '0 1 230px', minWidth: isMobile ? 0 : 150 }}>
+        <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, flex: '0 1 auto', justifyContent: 'flex-end' }}>
+          <div style={{ position: 'relative', flex: '0 1 230px', minWidth: 150 }}>
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: 10,
-                background: '#FBF5EA',
-                border: '1px solid rgba(59,70,81,0.1)',
-                borderRadius: 999,
+                background: color.cream,
+                border: `1px solid ${slateAt(0.1)}`,
+                borderRadius: radius.pill,
                 padding: '11px 18px',
                 width: '100%',
-                maxWidth: isMobile ? 'none' : 230,
-                minWidth: isMobile ? 0 : 150,
+                maxWidth: 230,
+                minWidth: 150,
                 boxSizing: 'border-box',
               }}
             >
-              <div style={{ width: 13, height: 13, border: '1.6px solid rgba(59,70,81,0.4)', borderRadius: '50%', position: 'relative', flex: 'none' }}>
-                <div style={{ position: 'absolute', width: 6, height: 1.6, background: 'rgba(59,70,81,0.4)', transform: 'rotate(45deg)', bottom: -4, right: -4 }} />
+              <div style={{ width: 13, height: 13, border: `1.6px solid ${slateAt(0.4)}`, borderRadius: radius.circle, position: 'relative', flex: 'none' }}>
+                <div style={{ position: 'absolute', width: 6, height: 1.6, background: slateAt(0.4), transform: 'rotate(45deg)', bottom: -4, right: -4 }} />
               </div>
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search entries"
-                style={{ border: 'none', outline: 'none', background: 'transparent', fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 16 : 13, color: '#3B4651', flex: 1, minWidth: 0 }}
+                style={{ border: 'none', outline: 'none', background: 'transparent', fontFamily: font.ui, fontSize: size.label, color: color.slate, flex: 1, minWidth: 0 }}
               />
             </div>
 
@@ -232,12 +229,12 @@ export default function DesktopHome({
                   position: 'absolute',
                   top: 52,
                   right: 0,
-                  left: isMobile ? 0 : 'auto',
-                  width: isMobile ? 'auto' : 'min(320px, 90vw)',
-                  background: '#FBF5EA',
-                  borderRadius: 16,
-                  boxShadow: '0 16px 40px rgba(59,70,81,0.22)',
-                  padding: 8,
+                  left: 'auto',
+                  width: 'min(320px, 90vw)',
+                  background: color.cream,
+                  borderRadius: radius.panel,
+                  boxShadow: shadow.menuDesktop,
+                  padding: space.sm,
                   zIndex: 8,
                   maxHeight: 340,
                   overflowY: 'auto',
@@ -258,29 +255,29 @@ export default function DesktopHome({
                       style={{
                         display: 'flex',
                         alignItems: 'center',
-                        gap: 12,
+                        gap: space.md,
                         width: '100%',
                         textAlign: 'left',
                         background: 'none',
                         border: 'none',
                         padding: '10px 12px',
-                        borderRadius: 10,
+                        borderRadius: radius.control,
                         cursor: 'pointer',
                         boxSizing: 'border-box',
                       }}
                     >
-                      <div style={{ width: 12, height: 12, borderRadius: '50%', background: cfg?.color ?? 'rgba(59,70,81,0.2)', flex: 'none' }} />
+                      <div style={{ width: 12, height: 12, borderRadius: radius.circle, background: cfg?.color ?? slateAt(0.2), flex: 'none' }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: '#2C2620', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div style={{ fontFamily: font.ui, fontSize: size.label, fontWeight: 600, color: color.espresso, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {entry.title || 'Untitled entry'}
                         </div>
-                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: 'rgba(59,70,81,0.5)', marginTop: 2 }}>{dateLabel}</div>
+                        <div style={{ fontFamily: font.ui, fontSize: size.caption, color: slateAt(0.5), marginTop: 2 }}>{dateLabel}</div>
                       </div>
                     </button>
                   )
                 })}
                 {noSearchResults && (
-                  <div style={{ padding: '18px 12px', fontFamily: "'Inter', sans-serif", fontSize: 13, color: 'rgba(59,70,81,0.5)', textAlign: 'center' }}>
+                  <div style={{ padding: '18px 12px', fontFamily: font.ui, fontSize: size.label, color: slateAt(0.5), textAlign: 'center' }}>
                     No entries found
                   </div>
                 )}
@@ -296,38 +293,38 @@ export default function DesktopHome({
             style={{
               maxWidth: 640,
               width: '100%',
-              background: '#FBF5EA',
-              border: '1px solid rgba(59,70,81,0.08)',
-              borderRadius: 22,
+              background: color.cream,
+              border: `1px solid ${slateAt(0.08)}`,
+              borderRadius: radius.emptyState,
               padding: 'clamp(32px, 10vw, 64px) clamp(20px, 6vw, 40px)',
               textAlign: 'center',
-              boxShadow: '0 2px 20px rgba(59,70,81,0.06)',
+              boxShadow: shadow.emptyState,
               boxSizing: 'border-box',
               animation: 'fadeUp 0.3s ease',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 22 }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: space.sm, marginBottom: 22 }}>
               {MOODS.map((m) => (
-                <div key={m.value} style={{ width: 12, height: 12, borderRadius: '50%', background: m.color }} />
+                <div key={m.value} style={{ width: 12, height: 12, borderRadius: radius.circle, background: m.color }} />
               ))}
             </div>
-            <div style={{ fontFamily: "'Bodoni Moda', serif", fontSize: 24, fontWeight: 500, color: '#2C2620' }}>
+            <div style={{ fontFamily: font.display, fontSize: size.heading, fontWeight: 500, color: color.espresso }}>
               Nothing here yet
             </div>
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: 'rgba(59,70,81,0.6)', marginTop: 10, lineHeight: 1.6 }}>
+            <div style={{ fontFamily: font.ui, fontSize: size.body, color: slateAt(0.6), marginTop: 10, lineHeight: 1.6 }}>
               Tap the + button below whenever a feeling's worth writing down.
             </div>
           </div>
         </div>
       ) : (
         <>
-          <div style={isMobile ? { flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px 16px', marginBottom: 12 } : { flex: 'none', display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', gap: '10px 40px', marginBottom: 12 }}>
+          <div style={{ flex: 'none', display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', gap: '10px 40px', marginBottom: space.md }}>
             {homeStats.map((st) => (
               <div key={st.label}>
-                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: 1.4, whiteSpace: 'nowrap', color: homeTextColorFaint }}>
+                <div style={{ fontFamily: font.ui, fontSize: size.overline, fontWeight: 600, letterSpacing: 1.4, whiteSpace: 'nowrap', color: homeTextColorFaint }}>
                   {st.label}
                 </div>
-                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 17 : 20, fontWeight: 600, color: textColor, marginTop: isMobile ? 2 : 4 }}>
+                <div style={{ fontFamily: font.ui, fontSize: size.stat, fontWeight: 600, color: textColor, marginTop: space.xs }}>
                   {st.value}
                 </div>
               </div>
@@ -336,7 +333,6 @@ export default function DesktopHome({
 
           {isYearView ? (
             <YearView
-              isMobile={isMobile}
               monthGrids={monthGrids}
               textColor={textColor}
               onHeaderClick={(grid) => goToMonth(grid.year, grid.monthIndex)}
@@ -344,7 +340,6 @@ export default function DesktopHome({
             />
           ) : (
             <MonthGrid
-              isMobile={isMobile}
               grid={monthGrid}
               textColor={textColor}
               activeDayKey={activeDayKey}
@@ -352,15 +347,15 @@ export default function DesktopHome({
             />
           )}
 
-          <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: isMobile ? '6px 14px' : 22, marginTop: 12, flexWrap: 'wrap' }}>
+          <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 22, marginTop: space.md, flexWrap: 'wrap' }}>
             {MOODS.map((m) => (
-              <div key={m.value} style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: "'Inter', sans-serif", fontSize: 11.5, fontWeight: 500, color: homeTextColorMuted }}>
-                <div style={{ width: 10, height: 10, borderRadius: '50%', background: m.color, boxShadow: '0 0 0 1.5px rgba(251,245,234,0.9)', flex: 'none' }} />
+              <div key={m.value} style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: font.ui, fontSize: size.legend, fontWeight: 500, color: homeTextColorMuted }}>
+                <div style={{ width: 10, height: 10, borderRadius: radius.circle, background: m.color, boxShadow: shadow.moodRing, flex: 'none' }} />
                 {m.label}
               </div>
             ))}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: "'Inter', sans-serif", fontSize: 11.5, fontWeight: 500, color: homeTextColorFaint }}>
-              <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'rgba(44,38,32,0.16)', boxShadow: '0 0 0 1.5px rgba(251,245,234,0.55)', flex: 'none' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', fontFamily: font.ui, fontSize: size.legend, fontWeight: 500, color: homeTextColorFaint }}>
+              <div style={{ width: 10, height: 10, borderRadius: radius.circle, background: espressoAt(0.16), boxShadow: shadow.moodRingFaint, flex: 'none' }} />
               No entry
             </div>
           </div>
@@ -372,17 +367,17 @@ export default function DesktopHome({
         <div
           style={{
             position: 'absolute',
-            left: isMobile ? 16 : 40,
-            right: isMobile ? 16 : 'auto',
-            bottom: isMobile ? 'calc(88px + env(safe-area-inset-bottom, 0px))' : 64,
-            width: isMobile ? 'auto' : 330,
-            maxWidth: isMobile ? 'none' : 'calc(100vw - 80px)',
-            maxHeight: isMobile ? '50dvh' : '60vh',
+            left: 40,
+            right: 'auto',
+            bottom: 64,
+            width: 330,
+            maxWidth: 'calc(100vw - 80px)',
+            maxHeight: '60vh',
             overflowY: 'auto',
-            background: '#FBF5EA',
-            borderRadius: 18,
+            background: color.cream,
+            borderRadius: radius.card,
             padding: '20px 24px',
-            boxShadow: '0 18px 44px rgba(0,0,0,0.24)',
+            boxShadow: shadow.dayCard,
             animation: 'fadeUp 0.3s ease',
             boxSizing: 'border-box',
             zIndex: 12,
@@ -403,17 +398,17 @@ export default function DesktopHome({
                   border: 'none',
                   padding: 0,
                   paddingTop: i > 0 ? 18 : 0,
-                  borderTop: i > 0 ? '1px solid rgba(59,70,81,0.1)' : 'none',
+                  borderTop: i > 0 ? `1px solid ${slateAt(0.1)}` : 'none',
                   textAlign: 'left',
                   cursor: 'pointer',
                   fontFamily: 'inherit',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
-                  <div style={{ width: 13, height: 13, borderRadius: '50%', background: cfg?.color ?? 'rgba(59,70,81,0.2)', flex: 'none' }} />
-                  <div style={{ fontFamily: "'Bodoni Moda', serif", fontWeight: 500, fontSize: 18, color: '#2C2620' }}>{entry.title || 'Untitled entry'}</div>
+                  <div style={{ width: 13, height: 13, borderRadius: radius.circle, background: cfg?.color ?? slateAt(0.2), flex: 'none' }} />
+                  <div style={{ fontFamily: font.display, fontWeight: 500, fontSize: size.cardTitle, color: color.espresso }}>{entry.title || 'Untitled entry'}</div>
                 </div>
-                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, color: 'rgba(59,70,81,0.62)', marginTop: 9, lineHeight: 1.55 }}>
+                <div style={{ fontFamily: font.ui, fontSize: size.tab, color: slateAt(0.62), marginTop: 9, lineHeight: 1.55 }}>
                   {entrySnippet(entry)}
                 </div>
               </button>
@@ -426,25 +421,25 @@ export default function DesktopHome({
         <div
           style={{
             position: 'absolute',
-            top: isMobile ? 'calc(20px + env(safe-area-inset-top, 0px))' : 40,
+            top: 40,
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 15,
             display: 'flex',
             alignItems: 'center',
             gap: 10,
-            background: '#2C2620',
-            color: '#FBF5EA',
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 13,
+            background: color.espresso,
+            color: color.cream,
+            fontFamily: font.ui,
+            fontSize: size.label,
             fontWeight: 500,
             padding: '12px 20px',
-            borderRadius: 999,
-            boxShadow: '0 14px 32px rgba(0,0,0,0.28)',
+            borderRadius: radius.pill,
+            boxShadow: shadow.toast,
             animation: 'fadeUp 0.3s ease',
           }}
         >
-          <span style={{ width: 9, height: 9, borderRadius: '50%', background: toastMoodCfg?.color ?? '#D9A02E', flexShrink: 0 }} />
+          <span style={{ width: 9, height: 9, borderRadius: radius.circle, background: toastMoodCfg?.color ?? color.amber, flexShrink: 0 }} />
           Feelings acknowledged!
         </div>
       )}
@@ -453,21 +448,21 @@ export default function DesktopHome({
         <div
           style={{
             position: 'absolute',
-            left: isMobile ? 16 : 56,
-            bottom: isMobile ? 'calc(30px + env(safe-area-inset-bottom, 0px))' : 56,
+            left: 56,
+            bottom: 56,
             zIndex: 10,
             display: 'flex',
             alignItems: 'center',
-            gap: 8,
-            background: '#FBF5EA',
-            border: '1px solid rgba(59,70,81,0.1)',
-            borderRadius: 999,
+            gap: space.sm,
+            background: color.cream,
+            border: `1px solid ${slateAt(0.1)}`,
+            borderRadius: radius.pill,
             padding: '10px 16px',
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 12,
+            fontFamily: font.ui,
+            fontSize: size.small,
             fontWeight: 500,
-            color: 'rgba(59,70,81,0.6)',
-            boxShadow: '0 2px 10px rgba(59,70,81,0.08)',
+            color: slateAt(0.6),
+            boxShadow: shadow.pill,
             animation: 'fadeUp 0.3s ease',
           }}
         >
@@ -475,9 +470,9 @@ export default function DesktopHome({
             style={{
               width: 12,
               height: 12,
-              border: '2px solid rgba(59,70,81,0.2)',
-              borderTopColor: '#B46A4F',
-              borderRadius: '50%',
+              border: `2px solid ${slateAt(0.2)}`,
+              borderTopColor: color.rust,
+              borderRadius: radius.circle,
               animation: 'spin 0.8s linear infinite',
             }}
           />
@@ -491,16 +486,16 @@ export default function DesktopHome({
         aria-label="New entry"
         style={{
           position: 'absolute',
-          right: isMobile ? 20 : 56,
-          bottom: isMobile ? 'calc(20px + env(safe-area-inset-bottom, 0px))' : 56,
+          right: 56,
+          bottom: 56,
           zIndex: 10,
-          width: isMobile ? 56 : 62,
-          height: isMobile ? 56 : 62,
-          borderRadius: '50%',
+          width: 62,
+          height: 62,
+          borderRadius: radius.circle,
           background,
-          border: '2px solid #FBF5EA',
-          color: '#FBF5EA',
-          fontSize: 26,
+          border: `2px solid ${color.cream}`,
+          color: color.cream,
+          fontSize: size.large,
           fontWeight: 400,
           display: 'flex',
           alignItems: 'center',

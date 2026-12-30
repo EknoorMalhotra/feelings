@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { creamAt, espressoAt, font, radius, shadow, space, onGradient } from '../../lib/theme'
 
 // 13 month tiles (M-12 through M-0), oldest first, 6 per row (so 6 + 6 + 1).
 // The outer grid is fr-based rather than fixed-pixel — like MonthGrid's own
@@ -14,7 +15,7 @@ import { useState } from 'react'
 // axis is tighter (like object-fit: contain), instead of either collapsing
 // to its content-min size (max-width/max-height alone don't make a
 // non-replaced box grow) or overflowing the card on a 6-row month.
-export default function YearView({ monthGrids, onDayClick, onHeaderClick, textColor, isMobile }) {
+export default function YearView({ monthGrids, onDayClick, onHeaderClick, textColor }) {
   const [hoveredKey, setHoveredKey] = useState(null)
 
   return (
@@ -23,9 +24,9 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
         flex: '1 0 0px',
         minHeight: 360, // three readable rows; shorter windows scroll
         display: 'grid',
-        gridTemplateColumns: isMobile ? 'repeat(3, 1fr)' : 'repeat(6, 1fr)',
-        gridTemplateRows: isMobile ? 'repeat(5, 1fr)' : 'repeat(3, 1fr)',
-        gap: isMobile ? 8 : 'clamp(6px, 1vw, 14px)',
+        gridTemplateColumns: 'repeat(6, 1fr)',
+        gridTemplateRows: 'repeat(3, 1fr)',
+        gap: 'clamp(6px, 1vw, 14px)',
       }}
     >
       {monthGrids.map((grid) => {
@@ -43,10 +44,10 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
               height: '100%',
               minWidth: 0,
               minHeight: 0,
-              background: hovered ? 'rgba(251,245,234,0.22)' : 'rgba(251,245,234,0.12)',
-              border: '1px solid rgba(251,245,234,0.22)',
+              background: hovered ? creamAt(0.22) : creamAt(0.12),
+              border: `1px solid ${creamAt(0.22)}`,
               borderRadius: 'clamp(8px, 1vw, 14px)',
-              padding: isMobile ? 8 : 'clamp(6px, 1vw, 14px)',
+              padding: 'clamp(6px, 1vw, 14px)',
               display: 'flex',
               flexDirection: 'column',
               gap: 'clamp(4px, 0.6vw, 10px)',
@@ -58,11 +59,11 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
               transition: 'background 0.15s ease',
             }}
           >
-            <div style={{ flex: 'none', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 4 }}>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 10 : 'clamp(7px, 0.55vw, 9.5px)', fontWeight: 700, letterSpacing: 0.3, whiteSpace: 'nowrap', color: textColor }}>
+            <div style={{ flex: 'none', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: space.xs }}>
+              <span style={{ fontFamily: font.ui, fontSize: 'clamp(7px, 0.55vw, 9.5px)', fontWeight: 700, letterSpacing: 0.3, whiteSpace: 'nowrap', color: textColor }}>
                 {grid.shortLabel.toUpperCase()}
               </span>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 9 : 'clamp(6.5px, 0.5vw, 8.5px)', fontWeight: 500, whiteSpace: 'nowrap', color: textColor + '80' }}>
+              <span style={{ fontFamily: font.ui, fontSize: 'clamp(6.5px, 0.5vw, 8.5px)', fontWeight: 500, whiteSpace: 'nowrap', color: textColor + onGradient.desktop.faint }}>
                 {grid.entryCount === 0 ? '—' : `${grid.entryCount} ${grid.entryCount === 1 ? 'entry' : 'entries'}`}
               </span>
             </div>
@@ -89,12 +90,12 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
                       style={{
                         width: '100%',
                         height: '100%',
-                        borderRadius: '50%',
-                        background: hasEntry ? cell.moodCfg.color : 'rgba(44,38,32,0.16)',
+                        borderRadius: radius.circle,
+                        background: hasEntry ? cell.moodCfg.color : espressoAt(0.16),
                         boxShadow: cell.isToday
-                          ? '0 0 0 clamp(1.5px, 0.15vw, 2.5px) rgba(169,80,58,0.4)'
+                          ? shadow.todayDot
                           : hasEntry
-                            ? '0 0 0 0.5px rgba(251,245,234,0.9)'
+                            ? shadow.moodRingHair
                             : 'none',
                         cursor: hasEntry ? 'pointer' : 'default',
                       }}

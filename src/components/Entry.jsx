@@ -3,6 +3,7 @@ import { formatSeconds, formatDateLabel } from '../lib/dateUtils'
 import { textToDoc, deriveTitle } from '../lib/tiptapText'
 import useIsMobile, { useIsShort } from '../hooks/useIsMobile'
 import WritingEditor from './WritingEditor'
+import { color, slateAt, creamAt, dangerAt, whiteAt, font, overlay, radius, shadow, size, space } from '../lib/theme'
 
 const PAPER_NOISE =
   "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAuMDM1IDAiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsdGVyPSJ1cmwoI24pIi8+PC9zdmc+')"
@@ -59,21 +60,21 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
   const autoSaveTickRef = useRef(null)
 
   const isWriting = entryMode === 'writing'
-  const entryBackground = isWriting ? background : '#FBF5EA'
-  const entryHeaderBorder = isWriting ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(59,70,81,0.08)'
-  const entryChromeColor = isWriting ? '#FBF5EACC' : 'rgba(59,70,81,0.6)'
+  const entryBackground = isWriting ? background : color.cream
+  const entryHeaderBorder = isWriting ? `1px solid ${whiteAt(0.14)}` : `1px solid ${slateAt(0.08)}`
+  const entryChromeColor = isWriting ? creamAt(0.8) : slateAt(0.6)
   const entryToggleBg = isMobile
-    ? isWriting ? 'rgba(255,255,255,0.16)' : 'rgba(59,70,81,0.07)'
-    : isWriting ? 'rgba(255,255,255,0.14)' : 'rgba(59,70,81,0.06)'
+    ? isWriting ? whiteAt(0.16) : slateAt(0.07)
+    : isWriting ? whiteAt(0.14) : slateAt(0.06)
   // Phone design: on the gradient, the inactive tab reads in the light text
   // colour; on the cream speaking screen the active tab flips to dark, and so
   // does Save.
   const mobileTab = (tabIsWriting) => {
     const active = tabIsWriting === isWriting
-    if (isWriting) return { background: active ? '#FBF5EA' : 'transparent', color: active ? '#3B4651' : '#FBF5EA' }
-    return { background: active ? '#3B4651' : 'transparent', color: active ? '#FBF5EA' : '#5E6670' }
+    if (isWriting) return { background: active ? color.cream : 'transparent', color: active ? color.slate : color.cream }
+    return { background: active ? color.slate : 'transparent', color: active ? color.cream : color.slateMid }
   }
-  const mobileSave = isWriting ? { background: '#FBF5EA', color: '#3B4651' } : { background: '#3B4651', color: '#FBF5EA' }
+  const mobileSave = isWriting ? { background: color.cream, color: color.slate } : { background: color.slate, color: color.cream }
 
   // Speaking mode saves itself the moment a transcript arrives; the header
   // Save button only ever applies to writing mode.
@@ -271,25 +272,25 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
 
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', background: entryBackground, animation: 'fadeUp 0.4s ease', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)', paddingLeft: 'env(safe-area-inset-left, 0px)', paddingRight: 'env(safe-area-inset-right, 0px)', boxSizing: 'border-box' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: isMobile ? '12px 16px' : 'clamp(16px, 5vw, 26px) clamp(16px, 5vw, 48px)', borderBottom: entryHeaderBorder, boxSizing: 'border-box', fontFamily: "'Inter', sans-serif" }}>
-        <button type="button" onClick={handleGoHome} aria-label="Back" style={{ background: 'none', border: 'none', fontSize: 22, color: isMobile ? (isWriting ? '#FBF5EA' : '#3B4651') : entryChromeColor, cursor: 'pointer', minWidth: isMobile ? 40 : 44, minHeight: isMobile ? 40 : 44, padding: isMobile ? 0 : undefined }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.md, padding: isMobile ? '12px 16px' : 'clamp(16px, 5vw, 26px) clamp(16px, 5vw, 48px)', borderBottom: entryHeaderBorder, boxSizing: 'border-box', fontFamily: font.ui }}>
+        <button type="button" onClick={handleGoHome} aria-label="Back" style={{ background: 'none', border: 'none', fontSize: size.icon, color: isMobile ? (isWriting ? color.cream : color.slate) : entryChromeColor, cursor: 'pointer', minWidth: isMobile ? 40 : 44, minHeight: isMobile ? 40 : 44, padding: isMobile ? 0 : undefined }}>
           ←
         </button>
         {!isEditingExisting && (
-          <div style={{ display: 'flex', background: entryToggleBg, borderRadius: 999, padding: 4, gap: 4 }}>
+          <div style={{ display: 'flex', background: entryToggleBg, borderRadius: radius.pill, padding: space.xs, gap: space.xs }}>
             <button
               type="button"
               onClick={() => setEntryMode('writing')}
               style={{
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: font.ui,
                 padding: isMobile ? '8px 14px' : 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
-                borderRadius: 999,
+                borderRadius: radius.pill,
                 border: 'none',
-                fontSize: isMobile ? 12.5 : 13,
+                fontSize: isMobile ? size.tab : size.label,
                 fontWeight: 600,
                 cursor: 'pointer',
-                background: isWriting ? '#FBF5EA' : 'transparent',
-                color: isWriting ? '#3B4651' : 'rgba(59,70,81,0.5)',
+                background: isWriting ? color.cream : 'transparent',
+                color: isWriting ? color.slate : slateAt(0.5),
                 ...(isMobile ? mobileTab(true) : {}),
               }}
             >
@@ -299,15 +300,15 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               type="button"
               onClick={() => setEntryMode('speaking')}
               style={{
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: font.ui,
                 padding: isMobile ? '8px 14px' : 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
-                borderRadius: 999,
+                borderRadius: radius.pill,
                 border: 'none',
-                fontSize: isMobile ? 12.5 : 13,
+                fontSize: isMobile ? size.tab : size.label,
                 fontWeight: 600,
                 cursor: 'pointer',
-                background: !isWriting ? '#FBF5EA' : 'transparent',
-                color: !isWriting ? '#3B4651' : 'rgba(59,70,81,0.5)',
+                background: !isWriting ? color.cream : 'transparent',
+                color: !isWriting ? color.slate : slateAt(0.5),
                 ...(isMobile ? mobileTab(false) : {}),
               }}
             >
@@ -321,13 +322,13 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               type="button"
               onClick={() => setShowDeleteConfirm(true)}
               style={{
-                fontFamily: "'Inter', sans-serif",
-                background: '#FBF5EA',
-                color: '#C77B6E',
-                border: '1px solid rgba(199,123,110,0.35)',
-                borderRadius: 999,
+                fontFamily: font.ui,
+                background: color.cream,
+                color: color.danger,
+                border: `1px solid ${dangerAt(0.35)}`,
+                borderRadius: radius.pill,
                 padding: 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
-                fontSize: 13,
+                fontSize: size.label,
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -340,13 +341,13 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
             onClick={showingEditButton ? enterEditMode : handleSave}
             disabled={!showingEditButton && !canSave}
             style={{
-              fontFamily: "'Inter', sans-serif",
-              background: '#FBF5EA',
-              color: '#3B4651',
-              border: isMobile ? 'none' : '1px solid rgba(59,70,81,0.1)',
-              borderRadius: 999,
+              fontFamily: font.ui,
+              background: color.cream,
+              color: color.slate,
+              border: isMobile ? 'none' : `1px solid ${slateAt(0.1)}`,
+              borderRadius: radius.pill,
               padding: isMobile ? '9px 16px' : 'clamp(7px, 2vw, 9px) clamp(12px, 3.5vw, 22px)',
-              fontSize: 13,
+              fontSize: size.label,
               fontWeight: 700,
               cursor: 'pointer',
               ...(isMobile ? mobileSave : {}),
@@ -369,12 +370,12 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               boxSizing: 'border-box',
               maxWidth: isMobile ? 'none' : 900,
               margin: '0 auto',
-              backgroundColor: '#F7F1E4',
+              backgroundColor: color.paper,
               backgroundImage: PAPER_NOISE,
               backgroundSize: '200px 200px',
-              borderRadius: isMobile ? 8 : 6,
+              borderRadius: isMobile ? radius.toolbar : radius.page,
               padding: isMobile ? '28px 22px' : 'clamp(24px, 6vw, 56px) clamp(20px, 6vw, 64px)',
-              boxShadow: '0 10px 40px rgba(59,70,81,0.14), inset 0 0 0 1px rgba(59,70,81,0.04)',
+              boxShadow: shadow.page,
               minHeight: isMobile ? '100%' : 'min(600px, 70dvh)',
               display: 'flex',
               flexDirection: 'column',
@@ -382,7 +383,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               cursor: showingEditButton ? 'text' : 'default',
             }}
           >
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: isMobile ? 11 : 12, letterSpacing: isMobile ? 1.6 : 2, textTransform: isMobile ? 'uppercase' : 'none', color: isMobile ? '#6B7178' : 'rgba(59,70,81,0.4)', marginBottom: isMobile ? 14 : 18 }}>
+            <div style={{ fontFamily: font.ui, fontSize: isMobile ? size.caption : size.small, letterSpacing: isMobile ? 1.6 : 2, textTransform: isMobile ? 'uppercase' : 'none', color: isMobile ? color.slateSoft : slateAt(0.4), marginBottom: isMobile ? 14 : 18 }}>
               {dateLabel}
             </div>
             <input
@@ -394,11 +395,11 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
                 border: 'none',
                 outline: 'none',
                 background: 'transparent',
-                fontFamily: "'Lora', serif",
+                fontFamily: font.title,
                 fontWeight: 700,
-                fontSize: isMobile ? 28 : 'clamp(26px, 7vw, 38px)',
-                color: '#2C2620',
-                marginBottom: isMobile ? 16 : 22,
+                fontSize: isMobile ? size.title : size.entryTitleDesktop,
+                color: color.espresso,
+                marginBottom: isMobile ? space.lg : 22,
                 padding: isMobile ? 0 : undefined,
                 width: '100%',
                 boxSizing: 'border-box',
@@ -416,8 +417,8 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
 
       {!isWriting && (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-        <div style={{ minHeight: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: isShort ? 12 : isMobile ? 30 : 38, padding: isShort ? '12px 24px' : isMobile ? '32px 24px' : 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
-          <div style={{ position: 'relative', flex: 'none', width: 'min(240px, 62vw, 40dvh)', height: 'min(240px, 62vw, 40dvh)', borderRadius: '50%', overflow: 'hidden', boxShadow: '0 20px 60px rgba(59,70,81,0.18), inset 0 0 44px rgba(255,255,255,0.25)' }}>
+        <div style={{ minHeight: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: isShort ? space.md : isMobile ? 30 : 38, padding: isShort ? '12px 24px' : isMobile ? '32px 24px' : 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
+          <div style={{ position: 'relative', flex: 'none', width: 'min(240px, 62vw, 40dvh)', height: 'min(240px, 62vw, 40dvh)', borderRadius: radius.circle, overflow: 'hidden', boxShadow: shadow.orb }}>
             <div
               ref={orbInnerRef}
               style={{
@@ -445,7 +446,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
                   cursor: 'pointer',
                   background: 'none',
                   color: entryBackground,
-                  fontSize: isMobile ? 28 : 26,
+                  fontSize: isMobile ? size.title : size.large,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -457,23 +458,23 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
             )}
           </div>
 
-          <div style={{ fontFamily: "'Lora', serif", fontSize: isMobile ? 26 : 24, fontWeight: 600, color: '#3B4651' }}>{formatSeconds(recordedSeconds)}</div>
+          <div style={{ fontFamily: font.title, fontSize: isMobile ? size.large : size.heading, fontWeight: 600, color: color.slate }}>{formatSeconds(recordedSeconds)}</div>
 
           {isMobile && !transcribing && !error && (
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#5E6670', textAlign: 'center' }}>
+            <div style={{ fontFamily: font.ui, fontSize: size.label, color: color.slateMid, textAlign: 'center' }}>
               {recording ? 'Listening… tap to stop' : 'Tap the orb and start talking'}
             </div>
           )}
 
           {transcribing && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: "'Inter', sans-serif", color: 'rgba(59,70,81,0.6)', fontSize: 14 }}>
-              <div style={{ width: 16, height: 16, border: '2px solid rgba(59,70,81,0.2)', borderTopColor: '#B46A4F', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: font.ui, color: slateAt(0.6), fontSize: size.body }}>
+              <div style={{ width: 16, height: 16, border: `2px solid ${slateAt(0.2)}`, borderTopColor: color.rust, borderRadius: radius.circle, animation: 'spin 0.8s linear infinite' }} />
               Transcribing...
             </div>
           )}
 
           {error && (
-            <div style={{ fontFamily: "'Inter', sans-serif", color: '#C77B6E', fontSize: 13, maxWidth: 320, textAlign: 'center' }}>
+            <div style={{ fontFamily: font.ui, color: color.danger, fontSize: size.label, maxWidth: 320, textAlign: 'center' }}>
               {error}
             </div>
           )}
@@ -486,7 +487,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'rgba(59,70,81,0.45)',
+            background: overlay.modal,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -497,10 +498,10 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
           <div
             style={{
               width: 'min(400px, 90vw)',
-              background: '#FBF5EA',
-              borderRadius: 26,
+              background: color.cream,
+              borderRadius: radius.modal,
               padding: 'clamp(28px, 8vw, 36px)',
-              boxShadow: '0 30px 70px rgba(0,0,0,0.28)',
+              boxShadow: shadow.modal,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -509,25 +510,25 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               textAlign: 'center',
             }}
           >
-            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: '#2C2620', lineHeight: 1.5 }}>
+            <div style={{ fontFamily: font.ui, fontSize: size.lead, color: color.espresso, lineHeight: 1.5 }}>
               Are you sure you want to delete this journal entry from the logs?
             </div>
             {error && (
-              <div style={{ fontFamily: "'Inter', sans-serif", color: '#C77B6E', fontSize: 13 }}>{error}</div>
+              <div style={{ fontFamily: font.ui, color: color.danger, fontSize: size.label }}>{error}</div>
             )}
-            <div style={{ display: 'flex', gap: 12, marginTop: 4 }}>
+            <div style={{ display: 'flex', gap: space.md, marginTop: space.xs }}>
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={deleting}
                 style={{
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: font.ui,
                   background: 'transparent',
-                  color: '#3B4651',
-                  border: '1px solid rgba(59,70,81,0.2)',
-                  borderRadius: 999,
+                  color: color.slate,
+                  border: `1px solid ${slateAt(0.2)}`,
+                  borderRadius: radius.pill,
                   padding: '9px 22px',
-                  fontSize: 13,
+                  fontSize: size.label,
                   fontWeight: 700,
                   cursor: 'pointer',
                   opacity: deleting ? 0.5 : 1,
@@ -540,13 +541,13 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
                 onClick={handleConfirmDelete}
                 disabled={deleting}
                 style={{
-                  fontFamily: "'Inter', sans-serif",
-                  background: '#C77B6E',
-                  color: '#FBF5EA',
+                  fontFamily: font.ui,
+                  background: color.danger,
+                  color: color.cream,
                   border: 'none',
-                  borderRadius: 999,
+                  borderRadius: radius.pill,
                   padding: '9px 22px',
-                  fontSize: 13,
+                  fontSize: size.label,
                   fontWeight: 700,
                   cursor: 'pointer',
                   opacity: deleting ? 0.6 : 1,

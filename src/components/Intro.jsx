@@ -1,4 +1,5 @@
 import useIsMobile, { useIsShort } from '../hooks/useIsMobile'
+import { whiteAt, font, radius, size, space } from '../lib/theme'
 
 const NOISE_OVERLAY =
   "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44NSIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==')"
@@ -39,7 +40,7 @@ export default function Intro({ greeting, name, textColor, background, quote, on
           minHeight: '100%',
           display: 'flex',
           flexDirection: 'column',
-          gap: 24,
+          gap: space.xl,
           padding: 'clamp(32px, 8vw, 64px) 0 56px',
           boxSizing: 'border-box',
         }}
@@ -47,9 +48,9 @@ export default function Intro({ greeting, name, textColor, background, quote, on
       <div style={{ flex: '1 0 0px', maxWidth: 760, margin: '0 clamp(24px, 8vw, 64px) 0 clamp(24px, 8vw, 80px)' }}>
         <div
           style={{
-            fontFamily: "'Bodoni Moda', serif",
+            fontFamily: font.display,
             fontWeight: 400,
-            fontSize: 'clamp(40px, 11vw, 88px)',
+            fontSize: size.greetingDesktop,
             lineHeight: 1.02,
             color: textColor,
             overflowWrap: 'break-word',
@@ -72,7 +73,7 @@ export default function Intro({ greeting, name, textColor, background, quote, on
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 12,
+            gap: space.md,
             maxWidth: 460,
             padding: '0 40px',
             boxSizing: 'border-box',
@@ -80,9 +81,9 @@ export default function Intro({ greeting, name, textColor, background, quote, on
         >
           <div
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: font.ui,
               fontWeight: 300,
-              fontSize: 17,
+              fontSize: size.journal,
               color: textColor,
               opacity: 0.9,
               textAlign: 'center',
@@ -93,9 +94,9 @@ export default function Intro({ greeting, name, textColor, background, quote, on
           </div>
           <div
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: font.ui,
               fontWeight: 400,
-              fontSize: 13,
+              fontSize: size.label,
               color: textColor,
               opacity: 0.6,
               textAlign: 'center',
@@ -116,7 +117,7 @@ export default function Intro({ greeting, name, textColor, background, quote, on
             background: 'none',
             border: 'none',
             color: textColor,
-            fontSize: 26,
+            fontSize: size.large,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -159,15 +160,15 @@ function MobileIntro({ greeting, name, textColor, background, quote, onSkip }) {
           overflowY: 'auto',
           display: 'flex',
           flexDirection: 'column',
-          gap: 16,
+          gap: space.lg,
           padding: isShort
             ? 'calc(env(safe-area-inset-top, 0px) + 20px) calc(env(safe-area-inset-right, 0px) + 28px) calc(env(safe-area-inset-bottom, 0px) + 16px) calc(env(safe-area-inset-left, 0px) + 28px)'
             : 'calc(env(safe-area-inset-top, 0px) + 28px) 28px calc(env(safe-area-inset-bottom, 0px) + 32px)',
           boxSizing: 'border-box',
         }}
       >
-      <div style={{ flex: 'none', marginTop: isShort ? 0 : 64 }}>
-        <div style={{ fontFamily: "'Bodoni Moda', serif", fontWeight: 400, fontSize: isShort ? 44 : 'clamp(44px, 13vw, 60px)', lineHeight: 1.04, color: textColor }}>
+      <div style={{ flex: 'none', marginTop: isShort ? 0 : space.xxxl }}>
+        <div style={{ fontFamily: font.display, fontWeight: 400, fontSize: isShort ? size.greetingShort : size.greetingMobile, lineHeight: 1.04, color: textColor }}>
           {name ? `${greeting},` : greeting}
           {name && <br />}
           {name}
@@ -175,9 +176,9 @@ function MobileIntro({ greeting, name, textColor, background, quote, onSkip }) {
       </div>
 
       <div style={{ flex: '1 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: isShort ? 4 : 12, maxWidth: isShort ? 520 : 300 }}>
-          <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: 16, color: textColor, opacity: 0.92, textAlign: 'center', lineHeight: 1.65 }}>{quote.text}</div>
-          <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: 13, color: textColor, opacity: 0.6, textAlign: 'center', letterSpacing: 0.2 }}>— {quote.source}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: isShort ? space.xs : space.md, maxWidth: isShort ? 520 : 300 }}>
+          <div style={{ fontFamily: font.ui, fontWeight: 300, fontSize: size.input, color: textColor, opacity: 0.92, textAlign: 'center', lineHeight: 1.65 }}>{quote.text}</div>
+          <div style={{ fontFamily: font.ui, fontWeight: 400, fontSize: size.label, color: textColor, opacity: 0.6, textAlign: 'center', letterSpacing: 0.2 }}>— {quote.source}</div>
         </div>
       </div>
 
@@ -186,7 +187,7 @@ function MobileIntro({ greeting, name, textColor, background, quote, onSkip }) {
           type="button"
           onClick={onSkip}
           aria-label="Check in"
-          style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.35)', color: textColor, fontSize: 24, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: 56, height: 56, borderRadius: radius.circle, background: whiteAt(0.12), border: `1px solid ${whiteAt(0.35)}`, color: textColor, fontSize: size.heading, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
           →
         </button>

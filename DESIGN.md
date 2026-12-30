@@ -17,6 +17,8 @@ Quiet, warm, personal. A paper journal lying in changing daylight.
 
 ## 2. Colour
 
+Every value in this section and sections 3 and 4 lives in `src/lib/theme.js`. Import it from there; never type a colour, font, size, corner or shadow into a component. If a value is missing, add it to the file with a name and update this guide.
+
 ### Surfaces and text
 
 | Name | Value | Use |
@@ -34,7 +36,7 @@ Dark text never sits directly on the gradient. Espresso and slate belong on crea
 
 ### Moods
 
-Defined once in `src/lib/moods.js`. Never retype these values.
+Values live in `src/lib/theme.js`; use them through `src/lib/moods.js`, which adds the names and icons.
 
 | Mood | Value |
 |---|---|
@@ -50,7 +52,7 @@ Defined once in `src/lib/moods.js`. Never retype these values.
 
 ### Time-of-day backgrounds
 
-Defined once in `src/lib/timeConfig.js`.
+Values live in `src/lib/theme.js` (`timeOfDay`); `src/lib/timeConfig.js` picks one by the hour.
 
 | Time | Hours | Text colour | Gradient base |
 |---|---|---|---|
@@ -74,8 +76,6 @@ Text strengths on the gradient: full, muted and faint. Desktop uses `B3` / `80`,
 | Lora | The writer's title, recording timer | Interface labels |
 | Courier Prime | The writer's body text | Anywhere else |
 | Inter | All interface text | |
-
-Work Sans is not part of the system, although the app shell still names it.
 
 **[Proposed] desktop scale**, replacing the 19 or so sizes in use today:
 

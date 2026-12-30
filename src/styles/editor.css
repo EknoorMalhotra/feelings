@@ -1,8 +1,8 @@
 .tiptap-editor .ProseMirror {
-  font-family: 'Courier Prime', monospace;
+  font-family: var(--journal-font); /* set from theme.js by WritingEditor */
   font-size: 17px;
   line-height: 1.85;
-  color: #2C2620;
+  color: var(--journal-ink);
   min-height: 400px;
   outline: none;
   white-space: pre-wrap;
@@ -13,5 +13,66 @@
     font-size: 16px;
     line-height: 1.8;
     min-height: 50vh;
+  }
+}
+
+/* Text typed with shortcuts: "# " and "## " make headings, `backticks` code. */
+.tiptap-editor .ProseMirror {
+  --heading-ink: #08060d;
+  --code-background: #f4f3ec;
+
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2 {
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 500;
+    color: var(--heading-ink);
+  }
+
+  h1 {
+    font-size: 56px;
+    letter-spacing: -1.68px;
+    margin: 32px 0;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 118%;
+    letter-spacing: -0.24px;
+    margin: 0 0 8px;
+  }
+
+  code {
+    display: inline-flex;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 15px;
+    line-height: 135%;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--heading-ink);
+    background: var(--code-background);
+  }
+}
+
+@media (max-width: 1024px) {
+  .tiptap-editor .ProseMirror {
+    h1 {
+      font-size: 36px;
+      margin: 20px 0;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .tiptap-editor .ProseMirror {
+    --heading-ink: #f3f4f6;
+    --code-background: #1f2028;
   }
 }

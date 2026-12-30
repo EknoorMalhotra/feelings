@@ -120,8 +120,15 @@ Left for finding 15 (stage 5): in short desktop windows a day with several entri
 
 ## Stage 2: One shared source (no visible change)
 
-- [ ] Both: move colours, text sizes, spacing, corners and shadows into one file (18)
-- [ ] Both: remove leftover starter-kit code (26)
+- [x] Both: move colours, text sizes, spacing, corners and shadows into one file (18)
+- [x] Both: remove leftover starter-kit code (26)
+
+Built 2026-12-30. The file is `src/lib/theme.js`. Checked by capturing every screen before and after (472 pictures: six window sizes, three times of day, some in dark mode). No pixel changed. Published 2026-12-30.
+
+Found on the way, left as they were because fixing them is a visible change:
+- Stage 3: headings and `code` typed in a journal entry follow the device's dark mode, so they turn near-white on the cream page. They also use a system font, not the journal's.
+- Stage 4: spacing that falls between the shared steps, and the annual view's tiny text sizes, are still written in the components.
+- Stage 4: on a sideways phone the journal text is 17px but its "Start writing..." hint is 16px.
 
 ## Stage 3: Readability
 
