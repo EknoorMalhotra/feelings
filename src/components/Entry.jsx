@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatSeconds, formatDateLabel } from '../lib/dateUtils'
 import { textToDoc, deriveTitle } from '../lib/tiptapText'
-import useIsMobile from '../hooks/useIsMobile'
+import useIsMobile, { useIsShort } from '../hooks/useIsMobile'
 import WritingEditor from './WritingEditor'
 
 const PAPER_NOISE =
@@ -16,6 +16,7 @@ const AUTO_SAVE_INTERVAL_MS = 2 * 60 * 1000
 // transcript comes back (no review-before-save step — see PROGRESS.md).
 export default function Entry({ background, todayLabel, onGoHome, onSave, entry, onDelete }) {
   const isMobile = useIsMobile()
+  const isShort = useIsShort()
   const isEditingExisting = !!entry
   const dateLabel = entry ? formatDateLabel(new Date(entry.created_at)) : todayLabel
   // Existing entries open read-only until the user asks to edit (via the
@@ -269,7 +270,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
   }
 
   return (
-    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', background: entryBackground, animation: 'fadeUp 0.4s ease', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)', boxSizing: 'border-box' }}>
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', background: entryBackground, animation: 'fadeUp 0.4s ease', paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)', paddingLeft: 'env(safe-area-inset-left, 0px)', paddingRight: 'env(safe-area-inset-right, 0px)', boxSizing: 'border-box' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: isMobile ? '12px 16px' : 'clamp(16px, 5vw, 26px) clamp(16px, 5vw, 48px)', borderBottom: entryHeaderBorder, boxSizing: 'border-box', fontFamily: "'Inter', sans-serif" }}>
         <button type="button" onClick={handleGoHome} aria-label="Back" style={{ background: 'none', border: 'none', fontSize: 22, color: isMobile ? (isWriting ? '#FBF5EA' : '#3B4651') : entryChromeColor, cursor: 'pointer', minWidth: isMobile ? 40 : 44, minHeight: isMobile ? 40 : 44, padding: isMobile ? 0 : undefined }}>
           ←
@@ -414,8 +415,9 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
       )}
 
       {!isWriting && (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: isMobile ? 30 : 38, padding: isMobile ? '32px 24px' : 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
-          <div style={{ position: 'relative', width: 'min(240px, 62vw)', height: 'min(240px, 62vw)', borderRadius: '50%', overflow: 'hidden', boxShadow: '0 20px 60px rgba(59,70,81,0.18), inset 0 0 44px rgba(255,255,255,0.25)' }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+        <div style={{ minHeight: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: isShort ? 12 : isMobile ? 30 : 38, padding: isShort ? '12px 24px' : isMobile ? '32px 24px' : 'clamp(20px, 6vw, 48px)', boxSizing: 'border-box' }}>
+          <div style={{ position: 'relative', flex: 'none', width: 'min(240px, 62vw, 40dvh)', height: 'min(240px, 62vw, 40dvh)', borderRadius: '50%', overflow: 'hidden', boxShadow: '0 20px 60px rgba(59,70,81,0.18), inset 0 0 44px rgba(255,255,255,0.25)' }}>
             <div
               ref={orbInnerRef}
               style={{
@@ -475,6 +477,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
               {error}
             </div>
           )}
+        </div>
         </div>
       )}
 

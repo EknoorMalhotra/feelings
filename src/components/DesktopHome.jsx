@@ -9,8 +9,8 @@ import YearView from './home/YearView'
 const YEAR_MONTHS = 13 // M-12 through M-0
 
 // Ported from Feelings_4Sep_UI.html's home screen: full-bleed flex column
-// (controls, stats, grid, legend) that fills the viewport exactly rather
-// than scrolling, with the calendar sitting directly on the time-of-day
+// (controls, stats, grid, legend) that fills the viewport exactly, and only
+// scrolls when the window is too short for a readable calendar, with the calendar sitting directly on the time-of-day
 // gradient instead of inside a cream card.
 export default function DesktopHome({
   entries,
@@ -133,17 +133,24 @@ export default function DesktopHome({
       style={{
         position: 'absolute',
         inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
         overflow: 'hidden',
-        padding: isMobile
-          ? 'calc(14px + env(safe-area-inset-top, 0px)) 16px calc(88px + env(safe-area-inset-bottom, 0px))'
-          : '18px 24px 12px',
-        boxSizing: 'border-box',
         animation: 'fadeUp 0.5s ease',
         background,
       }}
     >
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflowY: 'auto',
+          padding: isMobile
+            ? 'calc(14px + env(safe-area-inset-top, 0px)) 16px calc(88px + env(safe-area-inset-bottom, 0px))'
+            : '18px 24px 12px',
+          boxSizing: 'border-box',
+        }}
+      >
       <div style={{ flex: 'none', display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 28, rowGap: 12, marginBottom: 14 }}>
         <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', flexWrap: 'wrap', gap: isMobile ? 12 : '14px 22px', minWidth: 0 }}>
           <div style={{ display: 'flex', background: 'rgba(255,255,255,0.16)', borderRadius: 999, padding: 4, gap: 4 }}>
@@ -284,7 +291,7 @@ export default function DesktopHome({
       </div>
 
       {entries.length === 0 ? (
-        <div style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ flex: '1 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div
             style={{
               maxWidth: 640,
@@ -359,6 +366,7 @@ export default function DesktopHome({
           </div>
         </>
       )}
+      </div>
 
       {activeDayEntries.length > 0 && (
         <div

@@ -8,13 +8,14 @@ export default function ConnectGate({ status, error, onConnect }) {
         inset: 0,
         background: '#F3E8D6',
         display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
+        overflowY: 'auto',
         fontFamily: "'Inter', sans-serif",
       }}
     >
       <div
         style={{
+          // Centres the card, and still lets it scroll on very short screens.
+          margin: 'auto',
           background: '#FBF5EA',
           borderRadius: 26,
           padding: 'clamp(28px, 8vw, 48px) clamp(24px, 8vw, 56px)',

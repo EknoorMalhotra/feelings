@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 // 13 month tiles (M-12 through M-0), oldest first, 6 per row (so 6 + 6 + 1).
 // The outer grid is fr-based rather than fixed-pixel — like MonthGrid's own
-// no-scroll layout — so exactly 6 columns × 3 rows always fill the
+// fill-the-screen layout — so exactly 6 columns × 3 rows always fill the
 // available space, at any window size, instead of targeting one screen.
 //
 // Every card reserves a fixed 6-row × 7-col dot grid (42 cells) — the real
@@ -20,8 +20,8 @@ export default function YearView({ monthGrids, onDayClick, onHeaderClick, textCo
   return (
     <div
       style={{
-        flex: 1,
-        minHeight: 0,
+        flex: '1 0 0px',
+        minHeight: 360, // three readable rows; shorter windows scroll
         display: 'grid',
         gridTemplateColumns: isMobile ? 'repeat(3, 1fr)' : 'repeat(6, 1fr)',
         gridTemplateRows: isMobile ? 'repeat(5, 1fr)' : 'repeat(3, 1fr)',

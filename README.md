@@ -2,7 +2,7 @@
 
 A private, ad-free journal PWA. Entries are stored as JSON files in your own Google Drive — no backend database, no accounts beyond your Google account.
 
-See `PROGRESS.md` for build status, architecture notes, and decisions made along the way.
+See `PROGRESS.md` for build status, architecture notes, and decisions made along the way. See `DESIGN.md` for the design guide.
 
 ## Running locally
 

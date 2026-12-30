@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MOODS, moodConfig } from '../lib/moods'
 import { buildMonthGrid, buildMonthRange, groupEntriesByDay, longestStreakInRange } from '../lib/calendar'
+import { useIsShort } from '../hooks/useIsMobile'
 import { entrySnippet, extractText } from '../lib/tiptapText'
 
 const YEAR_MONTHS = 12
@@ -10,7 +11,9 @@ const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 // Mobile.html": a fixed header (view toggle, search, period nav, stats
 // strip) over a scrolling body of square mood-tinted day tiles (Monthly) or
 // a 3-column grid of mini dot calendars (Annual), with the legend beneath.
-// Tapping a day with entries slides up a bottom sheet.
+// Tapping a day with entries slides up a bottom sheet. Turned sideways there
+// isn't room for a fixed header, so header and body scroll together in a
+// centred column.
 export default function MobileHome({
   entries,
   background,
@@ -20,6 +23,7 @@ export default function MobileHome({
   showToast,
   toastMoodCfg,
 }) {
+  const isShort = useIsShort()
   const [searchQuery, setSearchQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [viewMode, setViewMode] = useState('month') // 'month' | 'year'
@@ -110,6 +114,13 @@ export default function MobileHome({
     ? entries.filter((e) => e.day === activeDayKey).sort((a, b) => b.created_at.localeCompare(a.created_at))
     : []
 
+  const column = {
+    width: '100%',
+    maxWidth: isShort ? 520 : 'none',
+    margin: '0 auto',
+    boxSizing: 'border-box',
+  }
+
   const muted = textColor + 'CC'
   const faint = textColor + '99'
 
@@ -141,8 +152,9 @@ export default function MobileHome({
   })
 
   return (
-    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', boxSizing: 'border-box', background, animation: 'fadeUp 0.45s ease' }}>
-      <div style={{ flex: 'none', padding: 'max(40px, calc(env(safe-area-inset-top, 0px) + 12px)) 22px 0', boxSizing: 'border-box' }}>
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background, animation: 'fadeUp 0.45s ease' }}>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', overflowY: isShort ? 'auto' : 'hidden', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none' }}>
+      <div style={{ ...column, flex: 'none', padding: `max(${isShort ? 16 : 40}px, calc(env(safe-area-inset-top, 0px) + 12px)) 22px 0` }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <div style={{ display: 'inline-flex', background: 'rgba(255,255,255,0.14)', borderRadius: 999, padding: 3, gap: 2 }}>
             <button type="button" onClick={() => setViewMode('month')} style={tabStyle(!isYearView)}>Monthly</button>
@@ -239,7 +251,7 @@ export default function MobileHome({
         </div>
       </div>
 
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', padding: '30px 22px calc(env(safe-area-inset-bottom, 0px) + 104px)', boxSizing: 'border-box' }}>
+      <div style={{ ...column, ...(isShort ? { flex: 'none' } : { flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none' }), padding: '30px 22px calc(env(safe-area-inset-bottom, 0px) + 104px)' }}>
         {entries.length === 0 ? (
           <div style={{ background: '#FBF5EA', border: '1px solid rgba(59,70,81,0.08)', borderRadius: 22, padding: '40px 24px', textAlign: 'center', boxShadow: '0 2px 20px rgba(59,70,81,0.06)', boxSizing: 'border-box', animation: 'fadeUp 0.3s ease' }}>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 22 }}>
@@ -348,6 +360,7 @@ export default function MobileHome({
           </>
         )}
       </div>
+      </div>
 
       {showToast && (
         <div
@@ -382,7 +395,7 @@ export default function MobileHome({
         <div
           style={{
             position: 'absolute',
-            left: 20,
+            left: 'calc(env(safe-area-inset-left, 0px) + 20px)',
             bottom: 'calc(env(safe-area-inset-bottom, 0px) + 38px)',
             zIndex: 10,
             display: 'flex',
@@ -411,7 +424,7 @@ export default function MobileHome({
         aria-label="New entry"
         style={{
           position: 'absolute',
-          right: 20,
+          right: 'calc(env(safe-area-inset-right, 0px) + 20px)',
           bottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)',
           zIndex: 10,
           width: 62,

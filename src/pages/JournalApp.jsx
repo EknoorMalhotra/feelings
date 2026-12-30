@@ -116,7 +116,6 @@ export default function JournalApp() {
         position: 'relative',
         width: '100vw',
         height: '100dvh',
-        minHeight: 700,
         overflow: 'hidden',
         background: '#F3E8D6',
         fontFamily: "'Work Sans', sans-serif",

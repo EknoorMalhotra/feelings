@@ -1,5 +1,7 @@
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
 const MAX_TITLES = 3
+const GAP = 9
+const MIN_ROW = 72 // the day number plus one full title
 
 // Full month calendar for the home screen. Ported from Feelings_4Sep_UI.html:
 // each cell carries its own translucent tint straight over the time-of-day
@@ -11,12 +13,14 @@ const MAX_TITLES = 3
 // truncated (not wrapped) row, up to MAX_TITLES, with a "+N more" line
 // beyond that — keeps every cell the same fixed height regardless of how
 // many entries a day has, which is what lets the month grid fill the
-// screen without scrolling.
+// screen. Below MIN_ROW per week the page scrolls instead of squashing.
 export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor, isMobile }) {
   const faint = textColor + '80'
+  const weeks = Math.ceil(grid.cells.length / 7)
+  const gridMinHeight = weeks * MIN_ROW + (weeks - 1) * GAP
 
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div style={{ flex: '1 0 auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ flex: 'none', display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: isMobile ? 5 : 9 }}>
         {WEEKDAYS.map((wd) => (
           <div key={wd} style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: isMobile ? 0.6 : 1.6, color: faint, paddingLeft: isMobile ? 0 : 4, textAlign: isMobile ? 'center' : 'left' }}>
@@ -25,7 +29,7 @@ export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor, i
         ))}
       </div>
 
-      <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gridAutoRows: 'minmax(0,1fr)', gap: isMobile ? 5 : 9 }}>
+      <div style={{ flex: '1 0 0px', minHeight: gridMinHeight, display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gridAutoRows: 'minmax(0,1fr)', gap: isMobile ? 5 : GAP }}>
         {grid.cells.map((cell, i) => {
           if (!cell) return <div key={i} />
           const hasEntry = cell.dayEntries.length > 0
@@ -85,6 +89,7 @@ export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor, i
                     <div
                       key={entry.id}
                       style={{
+                        flex: 'none', // clip later titles, never squash the first
                         fontFamily: "'Inter', sans-serif",
                         fontSize: 11.5,
                         lineHeight: 1.35,
@@ -99,7 +104,7 @@ export default function MonthGrid({ grid, activeDayKey, onDayClick, textColor, i
                     </div>
                   ))}
                   {cell.dayEntries.length > MAX_TITLES && (
-                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, lineHeight: 1.35, fontWeight: 600, color: textColor + '80' }}>
+                    <div style={{ flex: 'none', fontFamily: "'Inter', sans-serif", fontSize: 11, lineHeight: 1.35, fontWeight: 600, color: textColor + '80' }}>
                       +{cell.dayEntries.length - MAX_TITLES} more
                     </div>
                   )}

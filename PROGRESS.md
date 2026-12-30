@@ -230,6 +230,12 @@ The intro greeting and the check-in modal used a hard-coded `USER_NAME = 'Eknoor
 
 Tested locally (dev server, Google sign-in and the Drive name lookup stubbed in the page, no real account involved): display name "Priya Sharma" → "Good afternoon, Priya" / "Priya, how are you feeling?"; lookup returning 403 → "Good afternoon" / "How are you feeling?". Not yet verified against a real Google account — that needs the account holder to connect once after deploy.
 
+## Design audit, desktop and mobile (2026-12-29)
+
+**Stage 1 built (2026-12-30):** removed the 700px minimum height in `JournalApp.jsx`, so the + and the last week are reachable on short screens. Home, Intro, Speaking and the connect screen now scroll when there isn't room. `useIsMobile.js` keeps the phone layout on sideways phones. Checked in a desktop browser at phone sizes, not yet on a real phone.
+
+`DESIGN.md` is now the single design reference: read it before any visual change and update it in the same change. `DESIGN_AUDIT.md` lists 26 desktop and 19 mobile findings, with one staged fix checklist at the end of the file. The biggest one left is weak contrast on the gradient, especially in the morning. Items marked [Proposed] in the guide need the owner's yes before being built.
+
 ## What's next
 
 1. Confirm the `100dvh` fix actually resolves the missing-button issue on the account holder's real phone (the one mobile-specific fix in this session not independently verifiable without one).
