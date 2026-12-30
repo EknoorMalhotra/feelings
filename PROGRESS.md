@@ -236,7 +236,9 @@ Tested locally (dev server, Google sign-in and the Drive name lookup stubbed in 
 
 **Stage 2 built (2026-12-30):** colours, fonts, text sizes, spacing steps, corners and shadows now live in `src/lib/theme.js`, and every component imports them. Removed the starter-kit leftovers (`App.css`, most of `index.css`, unused images, Work Sans, unused animation, phone code inside desktop-only components). `index.css` keeps the page defaults the app inherits; heading and code styles moved to `editor.css` because journal shortcuts such as "# " use them. Every screen was compared before and after with no visible change.
 
-`DESIGN.md` is now the single design reference: read it before any visual change and update it in the same change. `DESIGN_AUDIT.md` lists 26 desktop and 19 mobile findings, with one staged fix checklist at the end of the file. The biggest one left is weak contrast on the gradient, especially in the morning. Items marked [Proposed] in the guide need the owner's yes before being built.
+`DESIGN.md` is now the single design reference: read it before any visual change and update it in the same change. `DESIGN_AUDIT.md` lists 26 desktop and 20 mobile findings, with one staged fix checklist at the end of the file. Items marked [Proposed] in the guide need the owner's yes before being built.
+
+**Stage 3, backgrounds only (published 2026-12-30):** "Sunrise" (morning), "Meadow and Leaf light" (afternoon) and "Harbour lights" (evening) replace the old gradients, all with fine grain. The owner asked for no other changes yet, so everything else is as it was. Known side effects: small labels are faint, the desktop "Speaking" tab is almost invisible, and the desktop + and recording orb pick up brown or lime patches. Those come later, one at a time. While running locally, `?time=morning`, `noon` or `evening` shows that time of day.
 
 ## What's next
 

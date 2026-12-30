@@ -1,6 +1,6 @@
 # Design audit: 2026-12-29
 
-A snapshot of where the app departs from its design or contradicts itself. The rules live in [DESIGN.md](DESIGN.md). Nothing here has been fixed yet. Desktop findings are 1–26; mobile findings are M1–M19.
+A snapshot of where the app departs from its design or contradicts itself. The rules live in [DESIGN.md](DESIGN.md). The fix checklist at the end shows what is done. Desktop findings are 1–26; mobile findings are M1–M20.
 
 # Part 1: Desktop
 
@@ -96,6 +96,7 @@ A snapshot of where the app departs from its design or contradicts itself. The r
 | M17 | Stat labels are 9px, and "Most felt" is cut off at 320 wide | Design |
 | M18 | The legend shows squares, but the annual view uses circles | Design |
 | M19 | Stat values are regular weight on mobile and semi-bold on desktop | Both |
+| M20 | The intro arrow is a plain arrow on desktop and sits in a 56px glass circle on mobile (raised by the owner, 2026-12-30) | Both |
 
 ## Desktop findings that also apply here
 
@@ -133,7 +134,19 @@ Found on the way, left as they were because fixing them is a visible change:
 ## Stage 3: Readability
 
 - [ ] Both: mockup of morning, afternoon and evening on desktop and mobile. **Owner approves before anything below is built**
-- [ ] Both: darker backgrounds and stronger text (1, M3)
+  - [x] Morning colour: "Sunrise" with a deeper top left and amber splash, agreed 2026-12-30 (recipe in `DESIGN.md`)
+  - [x] Afternoon colour: "Meadow and Leaf light", agreed 2026-12-30 (recipe in `DESIGN.md`)
+  - [x] Evening colour: "Harbour lights", agreed 2026-12-30
+  - [ ] "Great" green: brighter, so it stands out on the green afternoon
+  - [ ] Mood days and number colour on the mobile calendar
+- [x] Both: put Sunrise in the app as the morning background
+- [x] Both: put Meadow and Leaf light in the app as the afternoon background
+- [x] Both: put Harbour lights in the app as the evening background
+- [ ] Both: on the afternoon, fix the few faint labels in the annual view, and keep the desktop + readable on lime
+- [x] Both: add the same grain to afternoon and evening
+- [ ] Both: on Sunrise, make the pink "Low" mark stand out more
+- [x] Both: darker backgrounds (1, M3)
+- [ ] Both: stronger text on them, and darker tints behind tabs, stats and annual cards (1, M3)
 - [ ] Both: clearer mood marks: desktop dots, and solid outlined tiles with the chosen number colour on mobile (2, M2)
 - [ ] Both: solid greys for secondary text on cream (12, M14)
 - [ ] Both: deeper terracotta for delete and errors (13)
@@ -144,7 +157,8 @@ Found on the way, left as they were because fixing them is a visible change:
 
 ## Stage 4: Shared parts that behave the same
 
-- [ ] Both: one style each for buttons, tabs, + and stats, on the agreed size scale (19, 20, M13, M15, M19)
+- [ ] Both: the + and the intro arrow look the same on desktop and mobile. **Owner picks the look from a mockup first** (M13, M20)
+- [ ] Both: one style each for buttons, tabs and stats, on the agreed size scale (19, 20, M13, M15, M19)
 - [ ] Both: pop-ups that close with Esc and keep keyboard focus inside (6)
 - [ ] Both: toast and overlays open without jumping or gaps (16, 17)
 - [ ] Both: visible keyboard focus (25, M8)
