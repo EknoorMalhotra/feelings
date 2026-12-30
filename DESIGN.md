@@ -199,7 +199,6 @@ Never set a minimum screen height. When a window is too short, content scrolls a
 **Open**
 - Evening day numbers on the right sit on the glow and are the faintest. Check them in the text step.
 - The desktop + and the recording orb repeat the screen background, whose patches are sized for a full screen. They fill something that small: the orb looks brown in the morning and lime in the afternoon, and the + is hard to see in the afternoon.
-- The desktop "Speaking" tab on the writing page: dark grey text, almost invisible on the new backgrounds (finding 5).
 - Number colour on those tiles: app slate `#3B4651`, deeper slate `#2B3A44`, or app slate on lighter mood colours.
 - How mood days look on the mobile calendar: solid tiles or a mood dot, and the number colour. This reopens the 2026-12-29 choice. The see-through tiles with near-black numbers in the app today are hard to read on the dark backgrounds.
 - A brighter green for the "Great" mood, which stands out least on the green afternoon. See findings 1 and M3 in the audit.

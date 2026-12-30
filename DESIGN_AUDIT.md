@@ -151,7 +151,7 @@ Found on the way, left as they were because fixing them is a visible change:
 - [ ] Both: solid greys for secondary text on cream (12, M14)
 - [ ] Both: deeper terracotta for delete and errors (13)
 - [ ] Both: mood names in the picker, plus the missing accessibility labels (3, M7)
-- [ ] Desktop: readable "Speaking" tab (5)
+- [x] Desktop: readable "Speaking" tab (5)
 - [ ] Desktop: larger annual-view text (14)
 - [ ] Mobile: lighter title hint, and larger stat labels that fit (M16, M17)
 

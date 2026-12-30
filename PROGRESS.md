@@ -238,7 +238,7 @@ Tested locally (dev server, Google sign-in and the Drive name lookup stubbed in 
 
 `DESIGN.md` is now the single design reference: read it before any visual change and update it in the same change. `DESIGN_AUDIT.md` lists 26 desktop and 20 mobile findings, with one staged fix checklist at the end of the file. Items marked [Proposed] in the guide need the owner's yes before being built.
 
-**Stage 3, backgrounds only (published 2026-12-30):** "Sunrise" (morning), "Meadow and Leaf light" (afternoon) and "Harbour lights" (evening) replace the old gradients, all with fine grain. The owner asked for no other changes yet, so everything else is as it was. Known side effects: small labels are faint, the desktop "Speaking" tab is almost invisible, and the desktop + and recording orb pick up brown or lime patches. Those come later, one at a time. While running locally, `?time=morning`, `noon` or `evening` shows that time of day.
+**Stage 3, backgrounds only (published 2026-12-30):** "Sunrise" (morning), "Meadow and Leaf light" (afternoon) and "Harbour lights" (evening) replace the old gradients, all with fine grain. The owner asked for no other changes yet, so everything else is as it was. Known side effects: small labels are faint, and the desktop + and recording orb pick up brown or lime patches. Those come later, one at a time. The desktop "Speaking" tab, which had almost disappeared, now uses the light text colour on the writing screen, as on the phone. While running locally, `?time=morning`, `noon` or `evening` shows that time of day.
 
 ## What's next
 

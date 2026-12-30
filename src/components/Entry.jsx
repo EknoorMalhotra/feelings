@@ -308,7 +308,7 @@ export default function Entry({ background, todayLabel, onGoHome, onSave, entry,
                 fontWeight: 600,
                 cursor: 'pointer',
                 background: !isWriting ? color.cream : 'transparent',
-                color: !isWriting ? color.slate : slateAt(0.5),
+                color: !isWriting ? color.slate : color.cream,
                 ...(isMobile ? mobileTab(false) : {}),
               }}
             >
