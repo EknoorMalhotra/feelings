@@ -1,5 +1,5 @@
 import useIsMobile, { useIsShort } from '../hooks/useIsMobile'
-import { whiteAt, font, radius, size, space } from '../lib/theme'
+import { font, size, space } from '../lib/theme'
 
 const NOISE_OVERLAY =
   "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44NSIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==')"
@@ -136,8 +136,8 @@ export default function Intro({ greeting, name, textColor, background, quote, on
 }
 
 // Phone layout from the "Journal App — Mobile" design: greeting pinned top,
-// quote centred in the remaining space, and a glass circle button at the
-// bottom. (The design's Morning/Noon/Evening preview tabs stay dropped.)
+// quote centred in the remaining space, and the same plain arrow as desktop at
+// the bottom, in a 56px tap area. (The design's Morning/Noon/Evening preview tabs stay dropped.)
 function MobileIntro({ greeting, name, textColor, background, quote, onSkip }) {
   const isShort = useIsShort()
   return (
@@ -187,7 +187,7 @@ function MobileIntro({ greeting, name, textColor, background, quote, onSkip }) {
           type="button"
           onClick={onSkip}
           aria-label="Check in"
-          style={{ width: 56, height: 56, borderRadius: radius.circle, background: whiteAt(0.12), border: `1px solid ${whiteAt(0.35)}`, color: textColor, fontSize: size.heading, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: 56, height: 56, padding: 0, background: 'none', border: 'none', color: textColor, fontSize: size.large, opacity: 0.85, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
           →
         </button>

@@ -142,7 +142,7 @@ Found on the way, left as they were because fixing them is a visible change:
 - [x] Both: put Sunrise in the app as the morning background
 - [x] Both: put Meadow and Leaf light in the app as the afternoon background
 - [x] Both: put Harbour lights in the app as the evening background
-- [ ] Desktop: keep the + readable on the afternoon's lime
+- [x] Desktop: keep the + readable on the afternoon's lime
 - [x] Both: add the same grain to afternoon and evening
 - [ ] Both: on Sunrise, make the pink "Low" mark stand out more
 - [x] Both: darker backgrounds (1, M3)
@@ -157,7 +157,7 @@ Found on the way, left as they were because fixing them is a visible change:
 
 ## Stage 4: Shared parts that behave the same
 
-- [ ] Both: the + and the intro arrow look the same on desktop and mobile. **Owner picks the look from a mockup first** (M13, M20)
+- [x] Both: the + and the intro arrow look the same on desktop and mobile: plain arrow, cream + (M13, M20)
 - [ ] Both: one style each for buttons, tabs and stats, on the agreed size scale (19, 20, M13, M15, M19)
 - [ ] Both: pop-ups that close with Esc and keep keyboard focus inside (6)
 - [ ] Both: toast and overlays open without jumping or gaps (16, 17)

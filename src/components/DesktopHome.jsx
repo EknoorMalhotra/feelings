@@ -1,3 +1,4 @@
+import PlusIcon from './PlusIcon'
 import { useMemo, useState } from 'react'
 import { MOODS, moodConfig } from '../lib/moods'
 import { buildMonthGrid, buildMonthRange, groupEntriesByDay, longestStreakInRange } from '../lib/calendar'
@@ -492,20 +493,19 @@ export default function DesktopHome({
           width: 62,
           height: 62,
           borderRadius: radius.circle,
-          background,
-          border: `2px solid ${color.cream}`,
-          color: color.cream,
-          fontSize: size.large,
-          fontWeight: 400,
+          background: color.cream,
+          border: 'none',
+          color: color.slate,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
-          lineHeight: 1,
+          padding: 0,
+          boxShadow: shadow.plus,
           transition: 'transform 0.2s ease',
         }}
       >
-        +
+        <PlusIcon />
       </button>
     </div>
   )

@@ -150,7 +150,6 @@ export const size = {
   heading: 24,
   large: 26,
   title: 28,
-  plus: 30,
   appName: 34,
   greetingShort: 44,
   greetingMobile: 'clamp(44px, 13vw, 60px)',

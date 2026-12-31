@@ -132,8 +132,8 @@ Shadows, three levels **[Proposed]** (nine are in use):
 | Destructive button | Solid only inside the confirm dialog; cream with terracotta label elsewhere |
 | Tabs | Translucent track, padding 4. Active is cream with a slate label. Inactive uses the text colour of the surface it sits on: light on gradient, slate on cream. On the cream speaking screen the active tab is slate with a cream label (mobile today; **[Proposed]** for desktop) |
 | Round icon button | 1px ring, no fill |
-| + button | 62px. Must be fully visible and never cover a calendar day. Desktop: current gradient with a cream ring. Mobile: solid cream with a slate +. **[Proposed]** the mobile style on both |
-| Intro arrow | Desktop: plain arrow. Mobile: arrow in a 56px glass circle. Must match on both; **[Proposed]** the mobile style |
+| + button | 62px. Must be fully visible and never cover a calendar day. Solid cream with a thin slate + (2px lines, `PlusIcon.jsx`), on both |
+| Intro arrow | Plain arrow, no circle, on both. On the phone it sits in an invisible 56px tap area |
 | Calendar day (desktop) | Tinted tile, date top left, mood dot top right, up to 3 titles, then "+N more" |
 | Calendar day (mobile) | Tile filled with the mood colour at 65%, number in charcoal `#252A2D` |
 | Day entries | Desktop: cream card that must not hide the day it describes. Mobile: sheet from the bottom, radius 24 at the top, up to 70% of the screen. **[Proposed]** both show the date and a close button |
@@ -194,13 +194,14 @@ Never set a minimum screen height. When a window is too short, content scrolls a
 - 2026-12-30: evening is "Harbour lights", blue to aqua to black with a blue-grey glow. It replaced "Northern lights" the same day. Built.
 - 2026-12-30: only the backgrounds change for now. Text, annual view, + button and the rest follow later, one step at a time, each with the owner's yes.
 - 2026-12-31: phone entry days stay muted: mood colour at 65% (was 50%), number in charcoal `#252A2D`. Solid, dot and cream boxes were rejected, which replaces the 2026-12-29 "Option A" choice. Built.
+- 2026-12-31: the intro arrow is plain on both (the desktop look) and the + is solid cream with a slate + on both (the phone look). Built.
 - 2026-12-31: moods keep their original colours everywhere. Blush `#FFB3B8` for Low and sage `#CFE8C0` for Great were tried and rejected, along with the other samples.
 - 2026-12-31: the small see-through text on the calendar (day numbers, weekday names, stat headings, "No entry", "+2 more") stays as it is, though some of it is below 4.5:1. The owner finds it fine.
 - 2026-12-30: the grain is used at all three times of day. Built.
 - 2026-12-29: no near-black numbers on those tiles.
 
 **Open**
-- The desktop + and the recording orb repeat the screen background, whose patches are sized for a full screen. They fill something that small: the orb looks brown in the morning and lime in the afternoon, and the + is hard to see in the afternoon.
+- The recording orb repeats the screen background, whose patches are sized for a full screen, so it looks brown in the morning and lime in the afternoon.
 - Grain on the mood boxes: suggested no; the background's grain already shows through.
 - A brighter green for the "Great" mood, which stands out least on the green afternoon. See findings 1 and M3 in the audit.
 - Everything marked [Proposed] above.
