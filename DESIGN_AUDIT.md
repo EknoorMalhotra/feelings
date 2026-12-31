@@ -142,11 +142,11 @@ Found on the way, left as they were because fixing them is a visible change:
 - [x] Both: put Sunrise in the app as the morning background
 - [x] Both: put Meadow and Leaf light in the app as the afternoon background
 - [x] Both: put Harbour lights in the app as the evening background
-- [ ] Both: on the afternoon, fix the few faint labels in the annual view, and keep the desktop + readable on lime
+- [ ] Desktop: keep the + readable on the afternoon's lime
 - [x] Both: add the same grain to afternoon and evening
 - [ ] Both: on Sunrise, make the pink "Low" mark stand out more
 - [x] Both: darker backgrounds (1, M3)
-- [ ] Both: stronger text on them, and darker tints behind tabs, stats and annual cards (1, M3)
+- ~~Both: stronger text on them, and darker tints behind tabs, stats and annual cards (1, M3)~~ Not doing: the owner is happy with it as it is (2026-12-31)
 - [ ] Both: clearer mood marks: desktop dots, and solid outlined tiles with the chosen number colour on mobile (2, M2)
 - [ ] Both: solid greys for secondary text on cream (12, M14)
 - [ ] Both: deeper terracotta for delete and errors (13)

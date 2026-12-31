@@ -44,7 +44,7 @@ Values live in `src/lib/theme.js`; use them through `src/lib/moods.js`, which ad
 | Good | `#D9A02E` |
 | Great | `#79934A` |
 
-- Always paint moods **solid**. No opacity, because the gradient shows through and changes the colour.
+- Paint moods **solid** in dots, keys and faces. The one exception is the phone's calendar boxes, which are 65%.
 - The legend and every view must show the identical value.
 - A mood must never be identified by colour alone: pair it with a name, icon or accessible label.
 - Mood dots on the gradient carry a cream ring (`0 0 0 1.5px rgba(251,245,234,0.9)`).
@@ -68,7 +68,7 @@ The exact layers are in `theme.js`. Rules that keep them working:
 - Judge any change with all three side by side. Too much brightness in one only shows next to the others.
 - To see another time of day while running locally, add `?time=morning`, `noon` or `evening` to the address.
 
-Text strengths on the gradient: full, muted and faint. Desktop uses `B3` / `80`, mobile the stronger `CC` / `99`. **[Proposed]** full strength on both, plus darker tints behind tabs, stats and annual cards. Every home-screen change must be checked in **all three** times of day.
+Text strengths on the gradient: full, muted and faint. Desktop uses `B3` / `80`, mobile the stronger `CC` / `99`. These stay as they are (owner's decision, 2026-12-31). Every home-screen change must be checked in **all three** times of day.
 
 ### Tints and lines
 
@@ -135,7 +135,7 @@ Shadows, three levels **[Proposed]** (nine are in use):
 | + button | 62px. Must be fully visible and never cover a calendar day. Desktop: current gradient with a cream ring. Mobile: solid cream with a slate +. **[Proposed]** the mobile style on both |
 | Intro arrow | Desktop: plain arrow. Mobile: arrow in a 56px glass circle. Must match on both; **[Proposed]** the mobile style |
 | Calendar day (desktop) | Tinted tile, date top left, mood dot top right, up to 3 titles, then "+N more" |
-| Calendar day (mobile) | Tile filled with the solid mood colour. Number colour: see section 9 |
+| Calendar day (mobile) | Tile filled with the mood colour at 65%, number in charcoal `#252A2D` |
 | Day entries | Desktop: cream card that must not hide the day it describes. Mobile: sheet from the bottom, radius 24 at the top, up to 70% of the screen. **[Proposed]** both show the date and a close button |
 | Entry title | **[Proposed]** wraps onto more lines, never cut off. Voice titles run to about 60 characters |
 | Modal | Cream, radius 26, over the overlay. Closes with Esc and a click outside **[Proposed]** |
@@ -193,14 +193,15 @@ Never set a minimum screen height. When a window is too short, content scrolls a
 - 2026-12-30: afternoon is "Meadow and Leaf light", teal and green with dappled light. Built.
 - 2026-12-30: evening is "Harbour lights", blue to aqua to black with a blue-grey glow. It replaced "Northern lights" the same day. Built.
 - 2026-12-30: only the backgrounds change for now. Text, annual view, + button and the rest follow later, one step at a time, each with the owner's yes.
+- 2026-12-31: phone entry days stay muted: mood colour at 65% (was 50%), number in charcoal `#252A2D`. Solid, dot and cream boxes were rejected, which replaces the 2026-12-29 "Option A" choice. Built.
+- 2026-12-31: moods keep their original colours everywhere. Blush `#FFB3B8` for Low and sage `#CFE8C0` for Great were tried and rejected, along with the other samples.
+- 2026-12-31: the small see-through text on the calendar (day numbers, weekday names, stat headings, "No entry", "+2 more") stays as it is, though some of it is below 4.5:1. The owner finds it fine.
 - 2026-12-30: the grain is used at all three times of day. Built.
 - 2026-12-29: no near-black numbers on those tiles.
 
 **Open**
-- Evening day numbers on the right sit on the glow and are the faintest. Check them in the text step.
 - The desktop + and the recording orb repeat the screen background, whose patches are sized for a full screen. They fill something that small: the orb looks brown in the morning and lime in the afternoon, and the + is hard to see in the afternoon.
-- Number colour on those tiles: app slate `#3B4651`, deeper slate `#2B3A44`, or app slate on lighter mood colours.
-- How mood days look on the mobile calendar: solid tiles or a mood dot, and the number colour. This reopens the 2026-12-29 choice. The see-through tiles with near-black numbers in the app today are hard to read on the dark backgrounds.
+- Grain on the mood boxes: suggested no; the background's grain already shows through.
 - A brighter green for the "Great" mood, which stands out least on the green afternoon. See findings 1 and M3 in the audit.
 - Everything marked [Proposed] above.
 

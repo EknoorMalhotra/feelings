@@ -19,7 +19,7 @@ export const color = {
   espresso: '#2C2620', // titles and body, toast fill
   slateMid: '#5E6670', // secondary text
   slateSoft: '#6B7178', // captions
-  tileNumber: '#1F1A15', // day number on a mood tile (mobile)
+  tileNumber: '#252A2D', // day number on a mood tile (mobile)
 
   // Accents
   rust: '#B46A4F', // spinner arc only
@@ -120,7 +120,7 @@ export const onGradient = {
   desktop: { strong: 'D1', dayNumber: 'BF', muted: 'B3', faint: '80' },
   mobile: { muted: 'CC', faint: '99' },
   day: { empty: '0F', entry: '29', selected: '3D', emptyLine: '24', entryLine: '47' },
-  moodTile: '80', // added to the mood colour (mobile)
+  moodTile: 'A6', // added to the mood colour (mobile)
 }
 
 // ------------------------------------------------------------------ Type
